@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">LOCALSTORAGE EN JAVASCRIPT</h1>
+
+<p>
+<strong>LocalStorage</strong> es una característica del navegador que permite
+<strong>guardar información en el navegador del usuario</strong> de forma
+persistente. Esto significa que los datos permanecen guardados incluso
+si el usuario cierra la página o el navegador.
+</p>
+
+<p>
+LocalStorage es muy útil para guardar información como:
+</p>
+
+<ul>
+<li>Preferencias del usuario</li>
+<li>Configuraciones de la aplicación</li>
+<li>Datos temporales</li>
+<li>Carritos de compra</li>
+</ul>
+
+<p>
+Los datos en LocalStorage se almacenan en formato <strong>clave → valor</strong>,
+y ambos se guardan como <strong>texto (string)</strong>.
+</p>
+
+
+<h3>JavaScript</h3>
+
+<pre><code>
+localStorage.setItem('nombre','juan');
+
+const producto={
+    nombre:'monitor de 20  pugadas',
+    precio:300
+}
+
+const productoString=JSON.stringify(producto);
+localStorage.setItem('producto',productoString)
+
+const meses=['enero','febrero','marzo'];
+const mesesString=JSON.stringify(meses);
+localStorage.setItem('meses',mesesString)
+</code></pre>
+
+
+<h3>Explicación del código</h3>
+
+<ul>
+
+<li>
+<strong>Guardar datos en LocalStorage</strong>
+</li>
+
+<pre><code>
+localStorage.setItem('nombre','juan');
+</code></pre>
+
+<p>
+El método <code>setItem()</code> permite guardar datos en LocalStorage.
+</p>
+
+<ul>
+<li><strong>'nombre'</strong> → es la clave.</li>
+<li><strong>'juan'</strong> → es el valor almacenado.</li>
+</ul>
+
+<p>
+El navegador guardará esta información y podremos recuperarla más adelante.
+</p>
+
+
+<li>
+<strong>Guardar objetos en LocalStorage</strong>
+</li>
+
+<pre><code>
+const producto={
+    nombre:'monitor de 20  pugadas',
+    precio:300
+}
+</code></pre>
+
+<p>
+Aquí estamos creando un <strong>objeto JavaScript</strong> con dos propiedades:
+</p>
+
+<ul>
+<li>nombre</li>
+<li>precio</li>
+</ul>
+
+<p>
+Pero LocalStorage solo puede guardar <strong>texto</strong>, por lo que debemos
+convertir el objeto a formato JSON.
+</p>
+
+<pre><code>
+const productoString = JSON.stringify(producto);
+</code></pre>
+
+<p>
+<code>JSON.stringify()</code> convierte un objeto JavaScript en un
+<strong>texto JSON</strong>.
+</p>
+
+<pre><code>
+localStorage.setItem('producto',productoString)
+</code></pre>
+
+<p>
+Finalmente guardamos el objeto convertido dentro de LocalStorage.
+</p>
+
+
+<li>
+<strong>Guardar arreglos en LocalStorage</strong>
+</li>
+
+<pre><code>
+const meses=['enero','febrero','marzo'];
+</code></pre>
+
+<p>
+Aquí tenemos un <strong>arreglo</strong> con algunos meses.
+</p>
+
+<p>
+Al igual que con los objetos, debemos convertirlo a JSON antes de guardarlo.
+</p>
+
+<pre><code>
+const mesesString=JSON.stringify(meses);
+localStorage.setItem('meses',mesesString)
+</code></pre>
+
+<p>
+De esta forma el arreglo queda almacenado en LocalStorage.
+</p>
+
+</ul>
+
+
+<h3>Obtener datos desde LocalStorage</h3>
+
+<pre><code>
+const nombre=localStorage.getItem('nombre')
+console.log(nombre)
+</code></pre>
+
+<p>
+El método <code>getItem()</code> permite recuperar datos almacenados.
+</p>
+
+<p>
+Aquí obtenemos el valor guardado con la clave <strong>nombre</strong>.
+</p>
+
+
+<pre><code>
+const productoJSON=localStorage.getItem('producto')
+console.log(JSON.parse(productoJSON))
+</code></pre>
+
+<p>
+En este caso recuperamos el objeto guardado anteriormente.
+</p>
+
+<p>
+Pero como está en formato JSON debemos convertirlo nuevamente a objeto
+JavaScript usando:
+</p>
+
+<pre><code>
+JSON.parse()
+</code></pre>
+
+
+<pre><code>
+const mesesJSON=localStorage.getItem('meses')
+const mesesArray=JSON.parse(mesesJSON)
+console.log(mesesArray)
+</code></pre>
+
+<p>
+Aquí recuperamos el arreglo de meses y lo convertimos nuevamente a un
+<strong>arreglo JavaScript</strong>.
+</p>
+
+
+<h3>Eliminar y actualizar datos en LocalStorage</h3>
+
+<ul>
+
+<li>
+<strong>Eliminar un elemento</strong>
+</li>
+
+<pre><code>
+localStorage.removeItem('nombre')
+</code></pre>
+
+<p>
+El método <code>removeItem()</code> elimina un registro específico
+de LocalStorage.
+</p>
+
+
+<li>
+<strong>Actualizar un registro</strong>
+</li>
+
+<pre><code>
+const mesesArrayObtener=JSON.parse(localStorage.getItem('meses'));
+mesesArrayObtener.push('nuevo mes')
+</code></pre>
+
+<p>
+Aquí recuperamos el arreglo de meses y agregamos un nuevo elemento
+usando <code>push()</code>.
+</p>
+
+<pre><code>
+localStorage.setItem('meses',JSON.stringify(mesesArrayObtener))
+</code></pre>
+
+<p>
+Luego lo volvemos a guardar en LocalStorage para actualizarlo.
+</p>
+
+<li>
+<strong>Eliminar todo el LocalStorage</strong>
+</li>
+
+<pre><code>
+localStorage.clear()
+</code></pre>
+
+<p>
+Este método elimina <strong>todos los datos almacenados</strong>
+en LocalStorage del sitio web.
+</p>
+
+</ul>
+
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>LocalStorage guarda datos en el navegador del usuario.</li>
+<li>Los datos permanecen incluso si se cierra el navegador.</li>
+<li>Solo guarda datos en formato texto.</li>
+<li>Para guardar objetos o arreglos se usa <code>JSON.stringify()</code>.</li>
+<li>Para recuperarlos se usa <code>JSON.parse()</code>.</li>
+</ul>
+
+
+<h3>Ejemplo del funcionamiento</h3>
+
+<p>
+En este ejemplo ocurre lo siguiente:
+</p>
+
+<ul>
+<li>Se guarda un nombre en LocalStorage.</li>
+<li>Se guarda un objeto llamado producto.</li>
+<li>Se guarda un arreglo con meses.</li>
+<li>Luego se recuperan los datos almacenados.</li>
+<li>Se elimina un registro específico.</li>
+<li>Se actualiza un arreglo guardado.</li>
+<li>Finalmente se pueden borrar todos los datos almacenados.</li>
+</ul>
+
+<p>
+Gracias a LocalStorage podemos mantener información del usuario
+sin necesidad de usar una base de datos o servidor.
+</p>
+
+                    <div class="editor" data-html='
+<link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic+SC&display=swap" rel="stylesheet"> 
+<link rel="stylesheet" href="../assets/css/style.css">
+<div class="contenido">
+    <h1>JavaScript Moderno</h1>
+    <h1>Erick Web</h1>
+    <p>Local Storage</p>
+</div>
+                    '
+                     data-css="
+body {
+    background: #4b6cb7;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #182848, #4b6cb7);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #182848, #4b6cb7); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+h1, p, a {
+    font-family: 'Carrois Gothic SC', sans-serif;
+    display: block;
+    text-align: center;
+    line-height:.8;
+    color: white;
+}
+.contenido {
+    max-width: 1200px;
+    margin: 5rem auto 0 auto;
+    color: white;
+    font-size: 3rem;
+    font-family: 'Carrois Gothic SC', sans-serif;
+}
+h1 {
+    font-size: 4rem;
+}
+a {
+    font-size: 1.4rem;
+}
+p {
+    font-size: 2.2rem;
+}
+
+.hashtag {
+    font-family: Arial, Helvetica, sans-serif;
+}
+                    "
+                     data-js="
+/*primeros pasos con localstorage*/ 
+
+localStorage.setItem('nombre','juan');
+const producto={
+    nombre:'monitor de 20  pugadas',
+    precio:300
+}
+const productoString=JSON.stringify(producto);
+localStorage.setItem('producto',productoString)
+
+const meses=['enero','febrero','marzo'];
+const mesesString=JSON.stringify(meses);
+localStorage.setItem('meses',mesesString)
+
+/*obtener datos con localstorage*/
+const nombre=localStorage.getItem('nombre')
+console.log(nombre)
+
+const productoJSON=localStorage.getItem('producto')
+console.log(JSON.parse(productoJSON))
+
+const mesesJSON=localStorage.getItem('meses')
+const mesesArray=JSON.parse(mesesJSON)
+console.log(mesesArray)
+
+/*eliminar y actuaizar elementos en localstorage */
+localStorage.removeItem('nombre')
+
+//actualizar un registro
+const mesesArrayObtener=JSON.parse(localStorage.getItem('meses'));
+mesesArrayObtener.push('nuevo mes')
+console.log(mesesArrayObtener)
+localStorage.setItem('meses',JSON.stringify(mesesArrayObtener)) /**actualiza e ocastorage */
+
+localStorage.clear() /**elimina todo el localstorage */
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../14-Eventos/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../21-Fechas/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

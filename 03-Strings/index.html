@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">STRINGS EN JAVASCRIPT</h1>
+
+<p>
+Los <strong>Strings</strong> en JavaScript son valores que representan <strong>texto</strong>. 
+Se utilizan para almacenar palabras, frases o cualquier conjunto de caracteres.
+</p>
+
+<p>
+JavaScript incluye muchos <strong>métodos para trabajar con texto</strong>, como contar caracteres, 
+buscar palabras, unir textos, eliminar espacios o transformar letras en mayúsculas y minúsculas.
+</p>
+
+<h3>JavaScript</h3>
+<pre><code>
+// formas de colocar un string
+
+const producto='monitor de 20 pulgadas';
+const producto2=String('monitor de 24 pulgadas');
+const producto3=new String('monitor de 27 pulgadas');
+console.log(producto);
+
+// metodos
+const apellido='Perez';
+console.log(producto.length)
+console.log(producto.indexOf('Perez'))
+console.log(producto.includes('Perez'))
+
+// concatenamos textos
+const nombres='erick jhampier';
+const apellidos='perez saravia'
+
+console.log(nombres.concat(apellidos));
+console.log(nombres+' '+apellidos)
+
+// template strings
+console.log(`mi nombre es ${nombres} ${apellidos}`)
+
+// eliminar espacios
+const frase='          hola mundo    '
+console.log(frase.trimStart().trimEnd())
+
+// reemplazar y cortar texto
+const artefacto='televisor de 20 pulgadas'
+console.log(artefacto.replace('pulgadas','cm'))
+console.log(artefacto.slice(2,10))
+console.log(artefacto.charAt(0))
+
+// repetir y dividir texto
+const lenguaje='html css javascript   '
+console.log(lenguaje.repeat(3))
+
+const actividad='estoy aprendiendo javascript'
+console.log(actividad.split(' '))
+
+// mayusculas y minusculas
+const comida='carapulcra'
+console.log(comida.toUpperCase())
+console.log(comida.toLowerCase())
+</code></pre>
+
+<h3>Formas de crear un String</h3>
+
+<ul>
+<li>
+<strong>Usando comillas</strong><br>
+Es la forma más común de crear texto en JavaScript.
+</li>
+</ul>
+
+<pre><code>
+const producto='monitor de 20 pulgadas';
+</code></pre>
+
+<ul>
+<li>
+<strong>Usando la función String()</strong>
+</li>
+</ul>
+
+<pre><code>
+const producto2 = String('monitor de 24 pulgadas');
+</code></pre>
+
+<ul>
+<li>
+<strong>Usando el constructor new String()</strong>
+</li>
+</ul>
+
+<pre><code>
+const producto3 = new String('monitor de 27 pulgadas');
+</code></pre>
+
+<p>
+Aunque existen varias formas, la más utilizada es simplemente usar comillas.
+</p>
+
+<h3>Métodos importantes de los Strings</h3>
+
+<ul>
+<li>
+<strong>length</strong><br>
+Cuenta la cantidad de caracteres de un texto.
+</li>
+</ul>
+
+<pre><code>
+console.log(producto.length)
+</code></pre>
+
+<ul>
+<li>
+<strong>indexOf()</strong><br>
+Busca una palabra dentro del texto y devuelve su posición.
+</li>
+</ul>
+
+<pre><code>
+console.log(producto.indexOf('Perez'))
+</code></pre>
+
+<p>
+Si el texto existe devuelve su posición.  
+Si no existe devuelve <strong>-1</strong>.
+</p>
+
+<ul>
+<li>
+<strong>includes()</strong><br>
+Verifica si un texto existe dentro de otro.
+</li>
+</ul>
+
+<pre><code>
+console.log(producto.includes('Perez'))
+</code></pre>
+
+<p>
+Este método devuelve <strong>true</strong> o <strong>false</strong>.
+</p>
+
+<h3>Concatenar textos</h3>
+
+<p>
+Concatenar significa <strong>unir varios textos</strong>.
+</p>
+
+<pre><code>
+console.log(nombres.concat(apellidos));
+console.log(nombres + ' ' + apellidos);
+</code></pre>
+
+<p>
+Otra forma moderna es usar <strong>template strings</strong> con backticks.
+</p>
+
+<pre><code>
+console.log(`mi nombre es ${nombres} ${apellidos}`)
+</code></pre>
+
+<h3>Eliminar espacios en blanco</h3>
+
+<ul>
+<li><code>trimStart()</code> elimina espacios al inicio.</li>
+<li><code>trimEnd()</code> elimina espacios al final.</li>
+</ul>
+
+<pre><code>
+const frase='          hola mundo    '
+console.log(frase.trimStart().trimEnd())
+</code></pre>
+
+<p>
+Esto limpia el texto eliminando los espacios innecesarios.
+</p>
+
+<h3>Reemplazar y cortar texto</h3>
+
+<ul>
+<li>
+<strong>replace()</strong> reemplaza una palabra dentro del texto.
+</li>
+</ul>
+
+<pre><code>
+console.log(artefacto.replace('pulgadas','cm'))
+</code></pre>
+
+<ul>
+<li>
+<strong>slice()</strong> corta una parte del texto según las posiciones indicadas.
+</li>
+</ul>
+
+<pre><code>
+console.log(artefacto.slice(2,10))
+</code></pre>
+
+<ul>
+<li>
+<strong>charAt()</strong> devuelve un solo carácter según su posición.
+</li>
+</ul>
+
+<pre><code>
+console.log(artefacto.charAt(0))
+</code></pre>
+
+<h3>Repetir y dividir texto</h3>
+
+<ul>
+<li>
+<strong>repeat()</strong> repite un texto varias veces.
+</li>
+</ul>
+
+<pre><code>
+console.log(lenguaje.repeat(3))
+</code></pre>
+
+<ul>
+<li>
+<strong>split()</strong> divide un string en varias partes.
+</li>
+</ul>
+
+<pre><code>
+console.log(actividad.split(' '))
+</code></pre>
+
+<p>
+En este caso divide el texto usando los espacios como separador.
+</p>
+
+<h3>Mayúsculas y minúsculas</h3>
+
+<ul>
+<li><code>toUpperCase()</code> convierte el texto a mayúsculas.</li>
+<li><code>toLowerCase()</code> convierte el texto a minúsculas.</li>
+</ul>
+
+<pre><code>
+console.log(comida.toUpperCase())
+console.log(comida.toLowerCase())
+</code></pre>
+
+<h3>Ejemplo de funcionamiento</h3>
+
+<p>
+Si ejecutamos este código en la consola del navegador veremos cómo JavaScript:
+</p>
+
+<ul>
+<li>Cuenta caracteres de un texto.</li>
+<li>Busca palabras dentro de una cadena.</li>
+<li>Une textos.</li>
+<li>Elimina espacios innecesarios.</li>
+<li>Reemplaza palabras.</li>
+<li>Divide frases en partes.</li>
+<li>Convierte texto a mayúsculas o minúsculas.</li>
+</ul>
+
+<p>
+Esto demuestra que los <strong>Strings son fundamentales para manipular texto en JavaScript</strong> 
+y son usados constantemente en aplicaciones web.
+</p>
+
+                    <div class="editor" data-html="
+
+                    " data-css="
+                    
+                    " data-js="
+// formas de  colocar un string
+
+const producto='monitor de 20 pulgadas';
+const producto2=String('monitor de 24 pulgadas');
+const producto3=new String('monitor de 27 pulgadas');
+console.log(producto);
+
+// metodos
+/*
+length-> cuenta la cantidad de caracteres de un string
+indeOf->método que se usa para buscar la posición (índice) de un elemento Si el elemento sí se encuentra, devuelve su índice (>= 0).
+        Si no se encuentra, devuelve -1.
+includes->devuelve true o false si se encuentra el texto que buscas
+
+*/
+const apellido='Perez';
+console.log(producto.length)
+console.log(producto.indexOf('Perez'))
+console.log(producto.includes('Perez'))
+
+//concatenmaos textos
+/*
+concat->concatena 
+*/
+const nombres='erick jhampier';
+const apellidos='perez saravia'
+
+console.log(nombres.concat(apellidos));
+console.log(nombres+' '+apellidos)
+
+//backtip es para coloczr colillas inclinadas  
+console.log(`mi nombre es ${nombres} ${apellidos}`)
+
+//eliminar espacios en blanco
+/*
+trimStart->elimina los espacios en el inicio
+trimEnd->elimina los espacios al final
+*/
+
+const frase='          hola mundo    '
+console.log(frase.trimStart().trimEnd()) //justos elimina los espacios en blanco en el principo y al final
+
+//reemplazar
+// replace ->reemplaza un texto
+// slice para cortar
+
+const artefacto='televisor de 20 pulgadas'
+console.log(artefacto.replace('pulgadas','cm'))
+console.log(artefacto.slice(2,10)) //va desde el 2 hasta el 10 es el corte que hace
+console.log(artefacto.charAt(0)) //solo corta un caracter de una posicion
+
+const lenguaje='html css javascript   '
+/*
+repeat->repite el texto n cantidad de veces
+split->divide un string
+
+*/
+console.log(lenguaje.repeat(3))
+
+const actividad='estoy aprendiendo javascript'
+console.log(actividad.split(' ')) // divide el texto por espacios es un ejemplo
+
+const comida='carapulcra'
+console.log(comida.toUpperCase()) //toUpperCase transforma todo en mayuscula
+console.log(comida.toLowerCase()) //toLowerCase transforma todo en minuscula
+
+
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../02-Variables/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../04-Numeros/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

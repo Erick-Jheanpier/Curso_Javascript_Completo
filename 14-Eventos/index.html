@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">EVENTOS EN JAVASCRIPT</h1>
+
+<p>
+Los <strong>eventos en JavaScript</strong> permiten que una página web reaccione a las acciones del usuario.
+Por ejemplo: hacer clic en un botón, escribir en un input, mover el mouse o enviar un formulario.
+</p>
+
+<p>
+Gracias a los eventos podemos crear páginas <strong>interactivas</strong>, donde el usuario puede
+interactuar con los elementos y el navegador ejecuta código JavaScript en respuesta a esas acciones.
+</p>
+
+<p>
+En este ejemplo veremos distintos tipos de eventos como:
+</p>
+
+<ul>
+<li>Eventos cuando el documento termina de cargar.</li>
+<li>Eventos del mouse.</li>
+<li>Eventos del teclado.</li>
+<li>Eventos en formularios.</li>
+<li>Propagación de eventos (Event Bubbling).</li>
+<li>Delegación de eventos.</li>
+</ul>
+
+
+<h3>JavaScript</h3>
+
+<pre><code>
+document.addEventListener('DOMContentLoaded',()=>{
+    console.log('documento cargado')
+})
+
+const nav=document.querySelector('.navegacion')
+
+nav.addEventListener('click',()=>{
+    console.log('haz dado un click')
+})
+
+const busqueda=document.querySelector('.busqueda')
+busqueda.addEventListener('input',(e)=>{
+    console.log(e.target.value)
+})
+
+const formulario1=document.querySelector('#formulario')
+formulario1.addEventListener('submit',(e)=>{
+    e.preventDefault()
+    console.log('buscando..')
+})
+
+const cardDiv=document.querySelector('.card')
+const infoDiv=document.querySelector('.info')
+const titulo=document.querySelector('.titulo')
+
+cardDiv.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en card')
+})
+
+infoDiv.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en info')
+})
+
+titulo.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en titulo')
+})
+
+const cardDiv1 = document.querySelector('.card');
+
+cardDiv1.addEventListener('click', e => {
+
+    if (e.target.classList.contains('titulo')) {
+        console.log('Diste click en titulo');
+    }
+
+    if (e.target.classList.contains('precio')) {
+        console.log('Diste click en precio');
+    }
+
+    if (e.target.classList.contains('card')) { 
+        console.log('Diste click en la card');
+    }
+
+});
+</code></pre>
+
+
+<h3>Explicación del código JavaScript</h3>
+
+<ul>
+
+<li>
+<strong>document.addEventListener('DOMContentLoaded')</strong><br>
+Este evento se ejecuta cuando todo el <strong>HTML del documento ha terminado de cargarse</strong>.
+Es muy útil porque garantiza que los elementos del DOM ya existen antes de que JavaScript intente usarlos.
+</li>
+
+<pre><code>
+document.addEventListener('DOMContentLoaded',()=>{
+    console.log('documento cargado')
+})
+</code></pre>
+
+<p>
+Cuando la página termina de cargar, se mostrará en la consola el mensaje:
+<strong>"documento cargado"</strong>.
+</p>
+
+
+<li>
+<strong>Seleccionar un elemento del DOM</strong><br>
+Para trabajar con eventos primero debemos seleccionar el elemento HTML con
+<code>querySelector()</code>.
+</li>
+
+<pre><code>
+const nav = document.querySelector('.navegacion')
+</code></pre>
+
+<p>
+Esto selecciona el elemento que tiene la clase <code>.navegacion</code>.
+</p>
+
+
+<li>
+<strong>Evento click</strong><br>
+El evento <code>click</code> se ejecuta cuando el usuario hace clic sobre un elemento.
+</li>
+
+<pre><code>
+nav.addEventListener('click',()=>{
+    console.log('haz dado un click')
+})
+</code></pre>
+
+<p>
+Cuando el usuario hace clic en el menú de navegación,
+JavaScript mostrará el mensaje en la consola.
+</p>
+
+
+<li>
+<strong>Eventos del teclado (input)</strong><br>
+El evento <code>input</code> se ejecuta cada vez que el usuario escribe algo en un campo de texto.
+</li>
+
+<pre><code>
+const busqueda=document.querySelector('.busqueda')
+
+busqueda.addEventListener('input',(e)=>{
+    console.log(e.target.value)
+})
+</code></pre>
+
+<p>
+Aquí ocurre lo siguiente:
+</p>
+
+<ul>
+<li><code>e</code> representa el evento.</li>
+<li><code>e.target</code> es el elemento que generó el evento.</li>
+<li><code>value</code> obtiene el texto que el usuario está escribiendo.</li>
+</ul>
+
+<p>
+Cada vez que el usuario escribe en el buscador,
+se imprime en consola el texto que está escribiendo.
+</p>
+
+
+<li>
+<strong>Eventos en formularios (submit)</strong><br>
+El evento <code>submit</code> ocurre cuando el usuario envía un formulario.
+</li>
+
+<pre><code>
+const formulario1=document.querySelector('#formulario')
+
+formulario1.addEventListener('submit',(e)=>{
+    e.preventDefault()
+    console.log('buscando..')
+})
+</code></pre>
+
+<p>
+Normalmente cuando se envía un formulario la página se recarga.
+</p>
+
+<p>
+Pero con:
+</p>
+
+<pre><code>
+e.preventDefault()
+</code></pre>
+
+<p>
+evitamos que la página se recargue.
+Esto es muy útil cuando queremos procesar la información con JavaScript.
+</p>
+
+
+<li>
+<strong>Event Bubbling (propagación de eventos)</strong><br>
+Cuando ocurre un evento dentro de un elemento,
+este puede propagarse hacia sus elementos padres.
+A esto se le llama <strong>event bubbling</strong>.
+</li>
+
+<pre><code>
+cardDiv.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en card')
+})
+</code></pre>
+
+<p>
+La función:
+</p>
+
+<pre><code>
+e.stopPropagation()
+</code></pre>
+
+<p>
+evita que el evento siga propagándose hacia los elementos padres.
+</p>
+
+<p>
+Por eso cada elemento (<code>card</code>, <code>info</code>, <code>titulo</code>)
+detecta su propio evento sin activar los demás.
+</p>
+
+
+<li>
+<strong>Delegación de eventos</strong><br>
+La delegación de eventos consiste en asignar un evento a un elemento padre
+y detectar qué elemento hijo fue el que realmente recibió el clic.
+</li>
+
+<pre><code>
+const cardDiv1 = document.querySelector('.card');
+
+cardDiv1.addEventListener('click', e => {
+
+    if (e.target.classList.contains('titulo')) {
+        console.log('Diste click en titulo');
+    }
+
+    if (e.target.classList.contains('precio')) {
+        console.log('Diste click en precio');
+    }
+
+});
+</code></pre>
+
+<p>
+Aquí usamos:
+</p>
+
+<ul>
+<li><code>e.target</code> para saber qué elemento recibió el clic.</li>
+<li><code>classList.contains()</code> para verificar la clase del elemento.</li>
+</ul>
+
+<p>
+Dependiendo del elemento que se presione,
+JavaScript ejecutará una acción diferente.
+</p>
+
+</ul>
+
+
+<h3>Tipos de eventos usados</h3>
+
+<ul>
+<li><code>DOMContentLoaded</code> → se ejecuta cuando el HTML termina de cargarse.</li>
+<li><code>click</code> → ocurre cuando el usuario hace clic.</li>
+<li><code>input</code> → ocurre cuando el usuario escribe en un input.</li>
+<li><code>submit</code> → ocurre cuando se envía un formulario.</li>
+</ul>
+
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>Los eventos permiten crear páginas web interactivas.</li>
+<li><code>addEventListener()</code> se usa para registrar eventos.</li>
+<li><code>preventDefault()</code> evita el comportamiento normal de un elemento.</li>
+<li><code>stopPropagation()</code> evita que el evento se propague.</li>
+<li>La delegación de eventos mejora el rendimiento cuando hay muchos elementos.</li>
+</ul>
+
+
+<h3>Ejemplo del funcionamiento</h3>
+
+<p>
+En este ejemplo ocurre lo siguiente:
+</p>
+
+<ul>
+<li>Cuando la página carga se muestra un mensaje en consola.</li>
+<li>Al hacer clic en el menú se detecta el evento click.</li>
+<li>Cuando el usuario escribe en el buscador se muestra el texto escrito.</li>
+<li>Cuando se envía el formulario se evita que la página se recargue.</li>
+<li>Se demuestra cómo funcionan la propagación de eventos y la delegación.</li>
+</ul>
+
+<p>
+Gracias a estos eventos la página puede reaccionar a las acciones del usuario
+y ofrecer una experiencia interactiva.
+</p>
+
+                    <div class="editor" data-html='
+<link rel="stylesheet" href="https://necolas.github.io/normalize.css/8.0.0/normalize.css">
+<link href="https://fonts.googleapis.com/css?family=Lato:400,700,900" rel="stylesheet">
+<link rel="stylesheet" href="css/fontawesome-all.min.css">
+<link rel="stylesheet" href="css/styles.css">
+<div class="hero">
+    <header class="header contenedor">
+        <div class="logo">
+            <img src="img/logo.png">
+        </div>
+        <nav class="navegacion">
+            <a href="#">Vender</a>
+            <a href="#">Ayuda</a>
+            <a href="#">Registro</a>
+            <a href="#">Iniciar Sesión</a>
+        </nav>
+    </header>
+
+    <div class="contenido-hero contenedor">
+        <h1>Encuentra <span> hospedaje  </span>para tus próximas vacaciones</h1>
+
+        <form action="/buscador" method="POST" class="formulario formulario-buscar" id="formulario" >
+            <input type="text" name="busqueda" class="busqueda" placeholder="New York, Londres, Roma, Guadalajara">
+            <input type="submit" value="Buscar" id="btn-submit">
+        </form>
+    </div>
+</div> <!--.hero-->
+
+<main class="contenido contenedor">
+    <section class="hacer">
+        <h2>Que Hacer</h2>
+        <div class="contenedor-cards">
+                <div class="card">
+                    <img src="img/hacer1.jpg">
+                    <div class="info">
+                        <p class="categoria concierto">concierto</p>
+                        <p class="titulo">Música electrónica 2021</p>
+                        <p class="precio">$1,200 por persona</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/hacer2.jpg">
+                    <div class="info">
+                        <p class="categoria concierto">concierto</p>
+                        <p class="titulo">Rock en Los Ángeles</p>
+                        <p class="precio">$300 por persona</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/hacer3.jpg">
+                    <div class="info">
+                        <p class="categoria clase">Clase Cocina</p>
+                        <p class="titulo">Comida Española para Principiantes</p>
+                        <p class="precio">$400 por persona</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/hacer4.jpg">
+                    <div class="info">
+                        <p class="categoria paseo">Paseo en Bici</p>
+                        <p class="titulo">Paseo en las Montañas</p>
+                        <p class="precio">$200 por persona</p>
+                    </div>
+                </div> <!--.card-->
+        </div> <!--.columnas4 cuadros-->
+    </section>
+
+
+    <section class="hacer">
+        <h2 class="mi-viaje-plus">Presentamos Miviaje.com Plus</h2>
+        <div class="contenedor-cards premium">
+            <div class="info">
+                <h3>Una nueva sección de alojamientos de lujo</h3>
+                <a href="#" class="boton btn-mi-viaje">Explorar alojamientos </a>
+            </div>
+        </div> <!--.columnas4 cuadros-->
+    </section>
+
+    <section class="hospedaje">
+        <h2>Hospedaje</h2>
+        <div class="contenedor-cards">
+                <div class="card">
+                    <img src="img/hospedaje1.jpg">
+                    <div class="info">
+                        <p class="categoria hospedaje">Casa completa - 2 camas</p>
+                        <p class="titulo">Casa completa con todos los servicios y 2 recamaras</p>
+                        <p class="precio">$3,200 por noche</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/hospedaje2.jpg">
+                    <div class="info">
+                        <p class="categoria hospedaje">1 Cuarto con 2 camas</p>
+                        <p class="titulo">1 Cuarto con 2 camas y alberca </p>
+                        <p class="precio">$2,200 por noche</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/hospedaje3.jpg">
+                    <div class="info">
+                        <p class="categoria hospedaje">Cabaña completa - 4 Camas</p>
+                        <p class="titulo">Cabaña en Bosque para 6 personas</p>
+                        <p class="precio">$2,500 por noche</p>
+                    </div>
+                </div> <!--.card-->
+        </div> <!--.columnas4 cuadros-->
+    </section>
+
+    <section class="destinos">
+        <h2>Destinos Populares</h2>
+        <div class="contenedor-cards">
+                <div class="card">
+                    <img src="img/populares1.jpg">
+                    <div class="info">
+                        <p class="titulo">Austria</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/populares2.jpg">
+                    <div class="info">
+                        <p class="titulo">Francia</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/populares3.jpg">
+                    <div class="info">
+                        <p class="titulo">Grecia</p>
+                    </div>
+                </div> <!--.card-->
+                <div class="card">
+                    <img src="img/populares4.jpg">
+                    <div class="info">
+                        <p class="titulo">Inglaterra</p>
+                    </div>
+                </div> <!--.card-->
+        </div> <!--.columnas4 cuadros-->
+    </section>
+
+    <section class="hacer">
+            <h2>Que Hacer en New York</h2>
+            <div class="contenedor-cards">
+                    <div class="card">
+                        <img src="img/newyork1.jpg">
+                        <div class="info">
+                            <p class="categoria clase">Clase</p>
+                            <p class="titulo">Comida Japonesa para Principiantes</p>
+                            <p class="precio">$300 por persona</p>
+                        </div>
+                    </div> <!--.card-->
+                    <div class="card">
+                        <img src="img/newyork2.jpg">
+                        <div class="info">
+                            <p class="categoria concierto">concierto</p>
+                            <p class="titulo">Festival EDM 2021</p>
+                            <p class="precio">$1,200 por persona</p>
+                        </div>
+                    </div> <!--.card-->
+                    <div class="card">
+                        <img src="img/newyork3.jpg">
+                        <div class="info">
+                            <p class="categoria clase">Clase de Cocina</p>
+                            <p class="titulo">Paella Dominicana</p>
+                            <p class="precio">$200 por persona</p>
+                        </div>
+                    </div> <!--.card-->
+                    <div class="card">
+                        <img src="img/newyork4.jpg">
+                        <div class="info">
+                            <p class="categoria paseo">Paseos</p>
+                            <p class="titulo">Paseo a Caballo</p>
+                            <p class="precio">$100 por persona</p>
+                        </div>
+                    </div> <!--.card-->
+            </div> <!--.columnas4 cuadros-->
+        </section>
+
+</main>
+
+<footer id="footer" class="footer">
+    <div class="contenedor">
+            <div class="nav-footer">
+                <h3 class="titulo-footer">MiViaje.com</h3>
+                <nav class="menu">
+                    <a href="#">Empleo</a>
+                    <a href="#">Prensa</a>
+                    <a href="#">Politicas</a>
+                    <a href="#">Ayuda</a>
+                </nav>
+            </div>
+
+            <div class="nav-footer">
+                <h3 class="titulo-footer">Descubre MiViaje.com</h3>
+                <nav class="menu">
+                    <a href="#">Confianza y Seguridad</a>
+                    <a href="#">Crédito de Viajero</a>
+                    <a href="#">AirBNB Citizen</a>
+                    <a href="#">Viaje de negocios</a>
+                </nav>
+            </div>
+
+            <div class="nav-footer">
+                <h3 class="titulo-footer">Hospedaje</h3>
+                <nav class="menu">
+                    <a href="#">Razones para Hospedar</a>
+                    <a href="#">Hospitalidad</a>
+                    <a href="#">Ser un anfitrión responsable</a>
+                    <a href="#">Centro de la Comunidad</a>
+                </nav>
+            </div>
+
+            <div class="nav-footer">
+                <nav class="sociales">
+                    <ul>
+                        <li><a href="http://facebook.com" target="_blank"><span>Facebook</span></a></li>
+                        <li><a href="http://twitter.com" target="_blank"><span>Twitter</span></a></li>
+                        <li><a href="http://instagram.com" target="_blank"><span>Instagram</span></a></li>
+                    </ul>
+                </nav>
+                <nav class="menu">
+                    <a href="#">Razones para Hospedar</a>
+                    <a href="#">Hospitalidad</a>
+                    <a href="#">Ser un anfitrión responsable</a>
+                    <a href="#">Centro de la Comunidad</a>
+                </nav>
+            </div>
+    </div>
+</footer>
+<a href="#footer" class="btn-flotante">Idioma y Moneda</a>
+                    '
+                     data-css="
+:root {
+    --fuente-principal:  'Lato', sans-serif; 
+    --primario: #da595e;
+    --obscuro: #484848;
+    --claro: #ffffff;
+}
+
+html {
+    box-sizing: border-box;
+}
+body {
+    font-family: var(--fuente-principal);
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 2rem;
+}
+@media (min-width:768px) {
+    h1 {
+        font-size: 2.6rem;
+    }
+}
+
+
+h2 {
+    font-size: 2rem;
+}
+h3 {
+    font-size: 1.8rem;
+}
+img {
+    max-width: 100%;
+}
+
+/** Colores **/
+.hospedaje {
+    color: #274154;
+}
+
+.concierto {
+    color: #da595e;
+}
+.clase {
+    color: #598dda;
+}
+.paseo {
+    color: #940ad4;
+}
+
+/* Interfaz **/
+
+.btn-flotante {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    padding: .5rem 2rem;
+    background-color: var(--claro);
+    -webkit-box-shadow: 0px 6px 32px -10px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 6px 32px -10px rgba(0,0,0,0.75);
+    box-shadow: 0px 6px 32px -10px rgba(0,0,0,0.75);
+    color: var(--obscuro);
+    text-decoration: none;
+}
+.btn-flotante.activo {
+    background-color: var(--primario);
+    color: var(--claro);
+}
+
+/** Header */
+.hero {
+    height: 100vh;
+    background-image: url(../img/arriba.jpg);
+    display: grid;
+    grid-template-rows: 1fr 2fr;
+    background-position: 0 0;
+    background-size: 150% 150%;
+    transition: background-position .3s ease;
+}
+.header {
+    align-self: start;
+    width: 100%;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navegacion a{
+    color: var(--claro);
+    text-decoration: none;
+    margin-right: 1rem;
+}
+.navegacion a:last-of-type {
+    margin-right: 0;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contenido-hero {
+    display: grid;
+    grid-template-columns: 5% auto 5%;
+    grid-template-rows: max-content auto;
+}
+.contenido-hero h1{
+    grid-column: 2 / 3;
+    color: white;
+    grid-row: 1 / 2;
+}
+
+.contenido-hero form {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    position: relative;
+    display: flex;
+    height: 4rem;
+}
+.contenido-hero form input[type='text'] {
+    flex:1;
+    border-radius: 10px;
+    border:none;
+    background-image: url(../img/lupa.png);
+    background-repeat: no-repeat;
+    background-position:  calc(1% + 1rem) calc(1% + .8rem);
+    padding-left: 5rem;
+    font-size: 1.6rem;
+}
+.contenido-hero form input[type='submit'] {
+    position: absolute;
+    right: 1rem;
+    top: .6rem;
+    background-color: var(--primario);
+    border:none;
+    padding: .7rem 2rem;
+    font-size: 1.2rem;
+    color: var(--claro);
+    text-transform: uppercase;
+    border-radius: 10px;
+}
+.contenido-hero form input[type='submit']:hover {
+    cursor: pointer;
+}
+
+/** Contenido Principal**/
+
+main > section {
+    margin-bottom: 2rem;
+}
+
+.contenedor-cards {
+    display: grid;
+    grid-gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr) );
+}
+
+.card img {
+    width: 100%;
+}
+
+
+.info .categoria {
+    text-transform: uppercase;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.info .titulo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0;
+}
+.info .precio {
+    color: var(--obscuro);
+    font-size: .9rem;
+}
+/** Premium **/
+.premium {
+    background-image: url(../img/hospedaje-pro.jpg);
+    background-position: center right;
+    background-repeat: no-repeat;
+    height: 28rem;
+    grid-template-columns: unset;
+}
+@media (min-width:768px) {
+    .premium {
+        grid-template-columns: auto 30%;
+    }
+}
+
+.premium .info {
+    grid-column: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+}
+.premium .info h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+@media (min-width:768px) { 
+    .premium .info {
+        grid-column: 2 / 3;
+    }    
+    .premium .info h2 {
+        text-align: right;
+    }
+}
+
+.boton {
+    background-color: var(--claro);
+    display: block;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    color: var(--obscuro);
+    font-size: 1.2rem;
+    text-decoration: none;
+    font-weight: 400;
+    -webkit-box-shadow: 0px 14px 43px -21px rgba(0,0,0,1);
+    -moz-box-shadow: 0px 14px 43px -21px rgba(0,0,0,1);
+    box-shadow: 0px 14px 43px -21px rgba(0,0,0,1);
+    transition: all .3s ease-in-out;
+}
+.boton:hover {
+    background-color: var(--primario);
+    color: var(--claro);
+}
+
+
+/** Populares **/
+.destinos .contenedor-cards {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr) );
+}
+.destinos .card {
+    position: relative;
+}
+.destinos .info {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    color: var(--claro);
+}
+.destinos .info .titulo {
+    font-size: 1.8rem;
+}
+/** Footer */
+.footer {
+    background-color: var(--claro);
+    border-top: 1px solid var(--obscuro);
+    padding-top: 3rem;
+    position: fixed;
+    bottom:-100%;
+    transition: all 0.25s ease-in;
+    width: 100%;
+    -webkit-box-shadow: 0px -18px 36px -16px rgba(0,0,0,0.52);
+    -moz-box-shadow: 0px -18px 36px -16px rgba(0,0,0,0.52);
+    box-shadow: 0px -18px 36px -16px rgba(0,0,0,0.52);
+    padding: 3rem 0;
+}
+.footer.activo {
+    bottom: 0;
+}
+.footer .contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr) );
+    grid-gap: 1rem;
+}
+.footer .nav-footer {
+    padding: 1rem;
+}
+.footer .nav-footer h3 {
+    font-size: 1.2rem;
+}
+.footer .menu a{
+    color: var(--obscuro);
+    text-decoration: none;
+    display: block;
+    padding-top: .5rem;
+}
+
+
+
+/** Redes Socialaes**/
+
+.sociales ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    justify-content: flex-end;
+    /* justify-content: center;
+    justify-content: space-around; */
+    /* justify-content: space-between; */
+    flex:1 0 auto;
+    list-style: none;
+}
+.sociales ul li {
+    margin-right: 1rem;
+}
+.sociales ul li:last-of-type {
+    margin-right: 0;
+}
+.sociales ul li a {
+    text-decoration: none;
+}
+.sociales ul li a:before {
+    font-family: 'Font Awesome 5 Brands';
+    color: var(--obscuro);
+    font-size: 1.8rem;
+}
+.sociales ul li a[href*='facebook.com']::before {
+    content: '\f39e';
+}
+
+.sociales ul li a[href*='twitter.com']::before {
+    content: '\f099';
+}
+.sociales ul li a[href*='youtube.com']::before {
+    content: '\f431';
+}
+.sociales ul li a[href*='instagram.com']::before {
+    content: '\f16d';
+}
+.sociales ul li a[href*='pinterest.com']::before {
+    content: '\f231 ';
+}
+.sociales ul li span{
+    display: none;
+}
+                    "
+                     data-js="
+document.addEventListener('DOMContentLoaded',()=>{
+    console.log('documento cargado')
+}) //evento cuANDO todo el html es cargado
+
+//eventos con el mose
+const nav=document.querySelector('.navegacion')
+
+//click,mousedown ocurre cuando presionas y das click
+//mouseenter cuando pasas el raton sobre el boton que tiene el evento (entrada)
+//mouseout (salida) parecido a mouseenter pero lo conrario
+//dblclick cuando das doble click
+
+//registrar un evento
+nav.addEventListener('click',()=>{
+    console.log('haz dado un click')
+})
+
+//eventos del teclado
+const busqueda=document.querySelector('.busqueda')
+busqueda.addEventListener('input',(e)=>{
+    console.log(e.target.value)
+})
+
+//eventos que sucede en un formulario (submit)
+const formulario1=document.querySelector('#formulario')
+formulario1.addEventListener('submit',(e)=>{
+    e.preventDefault()  //previene que la pagina se autodirija muy util
+    console.log('buscando..')
+})
+
+//event bublling propagacion
+const cardDiv=document.querySelector('.card')
+const infoDiv=document.querySelector('.info')
+const titulo=document.querySelector('.titulo')
+
+cardDiv.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en card')
+})
+
+infoDiv.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en info')
+})
+
+titulo.addEventListener('click',e=>{
+    e.stopPropagation()
+    console.log('click en titulo')
+})
+
+// Evento bubbling con delegación
+const cardDiv1 = document.querySelector('.card');
+
+cardDiv1.addEventListener('click', e => {
+
+    if (e.target.classList.contains('titulo')) {
+        console.log('Diste click en titulo');
+    }
+
+    if (e.target.classList.contains('precio')) {
+        console.log('Diste click en precio');
+    }
+
+    if (e.target.classList.contains('card')) { 
+        console.log('Diste click en la card');
+    }
+
+});
+
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../13-DOM/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../18-LocalStorage/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

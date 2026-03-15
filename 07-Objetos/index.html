@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">OBJETOS EN JAVASCRIPT</h1>
+
+<p>
+Un <strong>objeto</strong> en JavaScript es una estructura que permite agrupar varios datos relacionados 
+en una sola entidad. Los objetos están formados por <strong>propiedades</strong> (clave) y <strong>valores</strong>.
+</p>
+
+<p>
+Se utilizan mucho para representar entidades del mundo real como productos, usuarios, pedidos, etc.
+</p>
+
+<h3>JavaScript</h3>
+<pre><code>
+//un objeto agrupa todo en una sola tabla
+const producto={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(producto)
+
+//consultar objeto
+
+const producto1={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(producto1.nombre)
+console.log(producto1.precio)
+console.log(producto1.disponible)
+
+//agregar nuevas propiedades al objeto
+const producto2={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+producto2.imagen='imagen.jpg'
+console.log(producto2)
+
+//eliminar
+delete producto2.disponible
+console.log(producto2)
+
+const producto4={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+//extrae mediante destructuracion el valor del arreglo en una variable
+const {nombre, precio, disponible}=producto4
+console.log(nombre)
+console.log(precio)
+console.log(disponible)
+
+//objetos dentro de objetos
+const producto5={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    ifnormacion:{
+        peso:'1kg',
+        medida:'1 m'
+    },
+    fabricacion:{
+        pais:'peru'
+    }
+}
+
+console.log(producto5)
+console.log(producto5.ifnormacion.peso)
+console.log(producto5.ifnormacion.medida)
+console.log(producto5.fabricacion.pais)
+
+//destructuracion de objetos dentro de objetos
+const producto6={
+    nombre1:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    ifnormacion:{
+        peso:'1kg',
+        medida:'1 m'
+    },
+    fabricacion:{
+        pais:'peru'
+    }
+}
+const { nombre1, fabricacion: { pais } } = producto6;
+console.log(pais);
+
+//en una constante cuando son objetos los valores se pueden reasignar o eliminar en el sgt ejemplo (8) vamos a ver como evitar ello
+
+const producto7={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+producto7.disponible=false;
+
+delete producto7.precio;
+
+console.log(producto7)
+
+
+//congelar un objeto para no poder modificarlo
+
+'use strict'
+const producto8={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+Object.freeze(producto8)
+producto8.disponible=false
+producto8.imagen='imagen.jpg'
+
+console.log(producto8)
+console.log(Object.isFrozen(producto8))
+
+
+//sellar un objeto para no poder modificarlo
+
+'use strict'
+const producto9={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+Object.seal(producto9)
+producto9.disponible=false
+producto9.imagen='imagen.jpg'
+
+console.log(producto9)
+console.log(Object.isSealed(producto9))
+
+//copiar 2 objetos
+const producto10={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+const medidas={
+    peso:'1kg',
+    medida:'1m'
+}
+
+const resultado=Object.assign(producto10,medidas);
+console.log(resultado)
+
+//spread operator
+const resultado2={...producto10,...medidas}
+console.log(resultado2)
+
+//funciones de objeto y acceder a sus valores
+const producto11={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    mostrarInfo:function(){
+        console.log('el producto ',this.nombre,' tiene un precio de :',this.precio)
+    }
+}
+producto11.mostrarInfo()
+
+//object literal
+const producto12={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+//object constructor
+function Producto(nombre,precio){
+this.nombre=nombre;
+this.precio=precio;
+this.disponible=true
+}
+const p1=new Producto('monitor de 24 pulgadas',200)
+console.log(p1)
+
+const p2=new Producto('tv',20)
+console.log(p1)
+
+const producto13={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(Object.keys(producto13))
+console.log(Object.values(producto13))
+console.log(Object.entries(producto13))
+</code></pre>
+
+<h3>Explicación del código</h3>
+
+<ul>
+<li>
+<strong>Creación de un objeto</strong><br>
+Un objeto se crea usando llaves <code>{ }</code> y dentro se definen sus propiedades.
+</li>
+</ul>
+
+<pre><code>
+const producto={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+</code></pre>
+
+<ul>
+<li>
+<strong>Acceder a propiedades</strong>
+</li>
+</ul>
+
+<pre><code>
+console.log(producto1.nombre)
+console.log(producto1.precio)
+</code></pre>
+
+<p>
+Se accede usando el <strong>punto (.)</strong> seguido del nombre de la propiedad.
+</p>
+
+<ul>
+<li>
+<strong>Agregar propiedades</strong>
+</li>
+</ul>
+
+<pre><code>
+producto2.imagen='imagen.jpg'
+</code></pre>
+
+<ul>
+<li>
+<strong>Eliminar propiedades</strong>
+</li>
+</ul>
+
+<pre><code>
+delete producto2.disponible
+</code></pre>
+
+<ul>
+<li>
+<strong>Destructuración</strong>
+</li>
+</ul>
+
+<pre><code>
+const {nombre, precio, disponible}=producto4
+</code></pre>
+
+<p>
+Permite extraer valores del objeto y guardarlos en variables.
+</p>
+
+<ul>
+<li>
+<strong>Objetos dentro de objetos</strong>
+</li>
+</ul>
+
+<pre><code>
+producto5.ifnormacion.peso
+</code></pre>
+
+<p>
+Permite organizar información más compleja.
+</p>
+
+<ul>
+<li>
+<strong>Object.freeze()</strong>
+</li>
+</ul>
+
+<p>
+Congela un objeto para que no pueda modificarse.
+</p>
+
+<ul>
+<li>
+<strong>Object.seal()</strong>
+</li>
+</ul>
+
+<p>
+Permite modificar propiedades existentes pero no agregar ni eliminar.
+</p>
+
+<ul>
+<li>
+<strong>Copiar objetos</strong>
+</li>
+</ul>
+
+<pre><code>
+Object.assign(producto10,medidas)
+</code></pre>
+
+<p>
+Otra forma moderna es usando el <strong>spread operator</strong>.
+</p>
+
+<pre><code>
+const resultado2={...producto10,...medidas}
+</code></pre>
+
+<ul>
+<li>
+<strong>Métodos dentro de objetos</strong>
+</li>
+</ul>
+
+<pre><code>
+mostrarInfo:function(){
+ console.log(this.nombre)
+}
+</code></pre>
+
+<p>
+<code>this</code> hace referencia al propio objeto.
+</p>
+
+<ul>
+<li>
+<strong>Constructor de objetos</strong>
+</li>
+</ul>
+
+<pre><code>
+function Producto(nombre,precio){
+this.nombre=nombre;
+this.precio=precio;
+}
+</code></pre>
+
+<p>
+Permite crear múltiples objetos con la misma estructura.
+</p>
+
+<ul>
+<li>
+<strong>Métodos útiles de objetos</strong>
+</li>
+</ul>
+
+<pre><code>
+Object.keys(producto13)
+Object.values(producto13)
+Object.entries(producto13)
+</code></pre>
+
+<p>
+Permiten obtener las llaves, los valores o ambos del objeto.
+</p>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>Los objetos almacenan información en pares clave-valor.</li>
+<li>Se accede a sus propiedades con la notación de punto.</li>
+<li>Se pueden agregar o eliminar propiedades dinámicamente.</li>
+<li>Se pueden crear objetos dentro de otros objetos.</li>
+<li><code>Object.freeze()</code> evita cualquier modificación.</li>
+<li><code>Object.seal()</code> permite modificar pero no agregar ni eliminar.</li>
+<li>El operador <code>...</code> permite copiar o combinar objetos.</li>
+</ul>
+
+<h3>Ejemplo de funcionamiento</h3>
+
+<p>
+Cuando se ejecuta este código en la consola del navegador se pueden realizar
+varias operaciones con objetos:
+</p>
+
+<ul>
+<li>Crear objetos.</li>
+<li>Acceder a sus propiedades.</li>
+<li>Agregar o eliminar propiedades.</li>
+<li>Congelar o sellar objetos.</li>
+<li>Copiar objetos.</li>
+<li>Crear funciones dentro de objetos.</li>
+<li>Obtener sus claves y valores.</li>
+</ul>
+
+<p>
+Los objetos son una de las estructuras más importantes en JavaScript porque
+permiten organizar la información de manera clara y estructurada.
+</p>
+
+                    <div class="editor" data-html="
+
+                    " data-css="
+                    
+                    " data-js="
+//un objeto agrupa todo en una sola tabla
+const producto={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(producto)
+
+//consultar objeto
+
+const producto1={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(producto1.nombre)
+console.log(producto1.precio)
+console.log(producto1.disponible)
+
+//agregar nuevas propiedades al objeto
+const producto2={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+producto2.imagen='imagen.jpg'
+console.log(producto2)
+
+//eliminar
+delete producto2.disponible
+console.log(producto2)
+
+const producto4={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+//extrae mediante destructuracion el valor del arreglo en una variable
+const {nombre, precio, disponible}=producto4
+console.log(nombre)
+console.log(precio)
+console.log(disponible)
+
+//objetos dentro de objetos
+const producto5={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    ifnormacion:{
+        peso:'1kg',
+        medida:'1 m'
+    },
+    fabricacion:{
+        pais:'peru'
+    }
+}
+
+console.log(producto5)
+console.log(producto5.ifnormacion.peso)
+console.log(producto5.ifnormacion.medida)
+console.log(producto5.fabricacion.pais)
+
+//destructuracion de objetos dentro de objetos
+const producto6={
+    nombre1:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    ifnormacion:{
+        peso:'1kg',
+        medida:'1 m'
+    },
+    fabricacion:{
+        pais:'peru'
+    }
+}
+const { nombre1, fabricacion: { pais } } = producto6;
+console.log(pais);
+
+//en una constante cuando son objetos los valores se pueden reasignar o eliminar en el sgt ejemplo (8) vamos a ver como evitar ello
+
+const producto7={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+producto7.disponible=false;
+
+delete producto7.precio;
+
+console.log(producto7)
+
+
+//congelar un objeto para no poder modificarlo
+
+'use strict' //se usa para que se exija reglas obligatorias que se deben de cumplir
+const producto8={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+Object.freeze(producto8) //congela y no permite que se cree un nuevo objeto, reasigne o elimine
+producto8.disponible=false
+producto8.imagen='imagen.jpg'
+
+console.log(producto8)
+console.log(Object.isFrozen(producto8)) //retorna true o false si esta congelado o no
+
+
+//sellar un objeto para no poder modificarlo
+
+'use strict' //se usa para que se exija reglas obligatorias que se deben de cumplir
+const producto9={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+Object.seal(producto9) //no se puede eliminar o agregar pero si puedes modificar los objetos existentes
+producto9.disponible=false
+producto9.imagen='imagen.jpg'
+
+console.log(producto9)
+console.log(Object.isSealed(producto9)) //retorna true o false si esta congelado o no
+
+//copiar 2 objetos
+const producto10={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+const medidas={
+    peso:'1kg',
+    medida:'1m'
+}
+
+const resultado=Object.assign(producto10,medidas);
+console.log(resultado)
+
+//spread operator o reset operator
+const resultado2={...producto10,...medidas}
+console.log(resultado2)
+
+//funciones de objeto y acceder a sus valores
+const producto11={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true,
+    mostrarInfo:function(){
+        console.log('el producto ',this.nombre,' tiene un precio de :',this.precio)
+    }
+}
+producto11.mostrarInfo()
+
+//object literal
+const producto12={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+//object constructor
+function Producto(nombre,precio){
+this.nombre=nombre;
+this.precio=precio;
+this.disponible=true
+}
+const p1=new Producto('monitor de 24 pulgadas',200)
+console.log(p1)
+
+const p2=new Producto('tv',20)
+console.log(p1)
+
+const producto13={
+    nombre:'monitor de 20 pulgadas',
+    precio:300,
+    disponible:true
+}
+
+console.log(Object.keys(producto13)) //retorna solo las llaves del objeto
+console.log(Object.values(producto13))  //retorna los valores
+console.log(Object.entries(producto13)) //retorna todo
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../06-Booleans/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../08-Arrays/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

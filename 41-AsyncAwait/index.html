@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">ASYNC / AWAIT EN JAVASCRIPT</h1>
+
+<p>
+<strong>Async / Await</strong> es una forma moderna de trabajar con operaciones 
+<strong>asíncronas</strong> en JavaScript. Fue creado para simplificar el uso de 
+<strong>Promises</strong> y hacer que el código sea más fácil de leer y mantener.
+</p>
+
+<p>
+Con <strong>async/await</strong> el código se ve y se comporta de forma muy similar 
+a código síncrono, aunque en realidad sigue siendo asíncrono.
+</p>
+
+<p>
+Este sistema se usa mucho en:
+</p>
+
+<ul>
+<li>Peticiones a APIs</li>
+<li>Consultas a bases de datos</li>
+<li>Procesos que tardan tiempo en ejecutarse</li>
+<li>Aplicaciones web modernas</li>
+</ul>
+
+<h3>Manejo de errores con try / catch</h3>
+
+<pre><code>
+//try-catch
+console.log(2+2)
+
+try {
+    hola()
+} catch (error) {
+    console.log(error)
+}
+
+console.log(3+3)
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El bloque <strong>try...catch</strong> se utiliza para capturar errores en JavaScript.
+</p>
+
+<ul>
+<li><strong>try</strong> → ejecuta el código.</li>
+<li><strong>catch</strong> → captura el error si ocurre.</li>
+</ul>
+
+<p>
+En este ejemplo se intenta ejecutar la función <code>hola()</code>, 
+pero esa función no existe, por lo que se genera un error.
+</p>
+
+<p>
+El error es capturado por <strong>catch</strong> y se muestra en consola sin detener la ejecución del programa.
+</p>
+
+<h3>Creando una Promise</h3>
+
+<pre><code>
+function descargarClientes(){
+    return new Promise((resolve, reject) => {
+        const er = false
+
+        setTimeout(() => {
+            if(!er){
+                resolve('el listado se descargo correctamente')
+            }else{
+                reject('error de conexion')
+            }
+        },3000)
+    })
+}
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Esta función devuelve una <strong>Promise</strong>.
+</p>
+
+<p>
+Dentro de la promesa existen dos posibles resultados:
+</p>
+
+<ul>
+<li><strong>resolve()</strong> → la operación fue exitosa.</li>
+<li><strong>reject()</strong> → ocurrió un error.</li>
+</ul>
+
+<p>
+En este caso se usa <code>setTimeout()</code> para simular una descarga que tarda 3 segundos.
+</p>
+
+<h3>Usando Async / Await</h3>
+
+<pre><code>
+//async await
+async function ejecutar(){
+    try {
+        console.log(3+3)
+
+        const respuesta=await descargarClientes()
+
+        console.log(respuesta)
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+ejecutar()
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+La palabra clave <strong>async</strong> indica que la función trabajará con operaciones asíncronas.
+</p>
+
+<p>
+La palabra <strong>await</strong> hace que JavaScript espere hasta que la Promise se resuelva.
+</p>
+
+<p>
+En este caso:
+</p>
+
+<ul>
+<li>Se llama a <code>descargarClientes()</code>.</li>
+<li>El programa espera el resultado.</li>
+<li>Cuando termina la descarga se imprime el mensaje.</li>
+</ul>
+
+<h3>Async / Await con funciones flecha</h3>
+
+<pre><code>
+const ejecutar1 = async () => {
+    try {
+        console.log(3 + 3)
+
+        const respuesta = await descargarClientes1()
+        console.log(respuesta)
+
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+ejecutar1()
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Async/Await también funciona con <strong>arrow functions</strong>.
+</p>
+
+<p>
+En este ejemplo la función flecha ejecuta la descarga de clientes y espera el resultado.
+</p>
+
+<h3>Ejecutar varias Promises al mismo tiempo</h3>
+
+<pre><code>
+const app=async()=>{
+    try {
+        const respuesta=await Promise.all([
+            descargarNuevosClientes(),
+            descargarNuevosPedidos()
+        ])
+
+        console.log(respuesta[0])
+        console.log(respuesta[1])
+
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+app()
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+<strong>Promise.all()</strong> permite ejecutar varias promesas al mismo tiempo.
+</p>
+
+<p>
+En este ejemplo se descargan:
+</p>
+
+<ul>
+<li>Clientes</li>
+<li>Pedidos</li>
+</ul>
+
+<p>
+Las dos operaciones se ejecutan simultáneamente, lo que hace que el programa sea más rápido.
+</p>
+
+<p>
+El resultado se guarda en un arreglo:
+</p>
+
+<ul>
+<li><code>respuesta[0]</code> → resultado de clientes</li>
+<li><code>respuesta[1]</code> → resultado de pedidos</li>
+</ul>
+
+<h3>Async / Await con Fetch API</h3>
+
+<h4>Forma tradicional con Promises</h4>
+
+<pre><code>
+function obtenerDatos1(){
+    fetch(url)
+        .then(respuesta=>respuesta.json())
+        .then(resultado=>console.log(resultado))
+        .catch(error=>console.log(error));
+}
+</code></pre>
+
+<h4>Forma moderna con Async / Await</h4>
+
+<pre><code>
+async function obtenerDatos(){
+    try {
+        const respuesta=await fetch(url)
+        const resultado=await respuesta.json()
+
+        console.log(resultado)
+
+    } catch (error) {
+        console.log(error)
+    }
+}
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+En lugar de usar varios <code>.then()</code>, se puede usar <strong>await</strong> para esperar el resultado.
+</p>
+
+<p>
+Primero se espera la respuesta del servidor:
+</p>
+
+<pre><code>
+const respuesta = await fetch(url)
+</code></pre>
+
+<p>
+Luego se convierte la respuesta a JSON:
+</p>
+
+<pre><code>
+const resultado = await respuesta.json()
+</code></pre>
+
+<p>
+Finalmente se muestran los datos en consola.
+</p>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li><strong>async</strong> convierte una función en asíncrona.</li>
+<li><strong>await</strong> solo puede usarse dentro de funciones async.</li>
+<li>Async/Await funciona sobre Promises.</li>
+<li><strong>try...catch</strong> se usa para manejar errores.</li>
+<li><strong>Promise.all()</strong> permite ejecutar múltiples Promises al mismo tiempo.</li>
+<li>Hace el código más limpio que usar muchos <code>.then()</code>.</li>
+</ul>
+
+<h3>Ejemplo explicado</h3>
+
+<p>
+En este conjunto de ejemplos se muestran diferentes formas de trabajar con Async/Await:
+</p>
+
+<ul>
+<li>Capturar errores con <strong>try/catch</strong>.</li>
+<li>Esperar el resultado de una <strong>Promise</strong>.</li>
+<li>Usar Async/Await con <strong>arrow functions</strong>.</li>
+<li>Ejecutar múltiples Promises con <strong>Promise.all()</strong>.</li>
+<li>Usar Async/Await para consumir una <strong>API con Fetch</strong>.</li>
+</ul>
+
+<p>
+Gracias a Async/Await, el código asíncrono se vuelve mucho más claro, 
+legible y fácil de mantener.
+</p>
+
+
+                    <div class="editor" data-html='
+
+                    '
+                     data-css="
+
+                    "
+                     data-js="
+//try-catch
+console.log(2+2)
+try {
+    hola()
+} catch (error) {
+    console.log(error)
+}
+
+console.log(3+3)
+
+//asyc await
+function descargarClientes(){
+    return new Promise((resolve, reject) => {
+        const er = false
+
+        setTimeout(() => {
+            if(!er){
+                resolve('el listado se descargo correctamente')
+            }else{
+                reject('error de conexion')
+            }
+        },3000)
+    })
+}
+
+//async await
+async function ejecutar(){
+    try {
+        console.log(3+3)
+        const respuesta=await descargarClientes()
+        console.log(respuesta)
+    } catch (error) {
+        console.log(error)
+    }
+}
+ejecutar()
+
+//asyc await en expres y declaration
+function descargarClientes1(){
+    return new Promise((resolve, reject) => {
+        const er = false
+
+        setTimeout(() => {
+            if(!er){
+                resolve('el listado se descargo correctamente...')
+            }else{
+                reject('error de conexion...')
+            }
+        },3000)
+    })
+}
+
+//async await
+
+const ejecutar1 = async () => {
+    try {
+        console.log(3 + 3)
+
+        const respuesta = await descargarClientes1()
+        console.log(respuesta)
+
+    } catch (error) {
+        console.log(error)
+    }
+}
+    
+
+ejecutar1()
+
+const descargarNuevosClientes = () => {
+    return new Promise((resolve) => {
+        console.log('descargando clientes...')
+
+        setTimeout(() => {
+            resolve('los clientes fueron descargados')
+        }, 5000)
+    })
+}
+
+const descargarNuevosPedidos = () => {
+    return new Promise((resolve) => {
+        console.log('descargando pedidos...')
+
+        setTimeout(() => {
+            resolve('los pedidos fueron descargados')
+        }, 5000)
+    })
+}
+
+const app=async()=>{
+    try {
+        const respuesta=await Promise.all([descargarNuevosClientes(),descargarNuevosPedidos()])
+        console.log(respuesta[0])
+        console.log(respuesta[1])
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+app()
+
+//async await desde fetch
+const url='https://picsum.photos/list'
+document.addEventListener('DOMContentLoaded',obtenerDatos1)
+function obtenerDatos1(){
+    fetch(url)
+                .then(respuesta=>respuesta.json())
+                .then(resultado=>console.log(resultado))
+                .catch(error=>console.log(error));
+                
+}
+
+async function obtenerDatos(){
+    try {
+        const respuesta=await fetch(url)
+        const resultado=await respuesta.json()
+        console.log(resultado)
+    } catch (error) {
+        console.log(error)
+    }
+            
+}
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../35-FetchAPI/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../45-FunctionalJS/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

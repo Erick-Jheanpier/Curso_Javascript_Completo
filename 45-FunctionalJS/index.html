@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">FUNCTIONAL PROGRAMMING EN JAVASCRIPT</h1>
+
+<p>
+La <strong>Programación Funcional (Functional Programming)</strong> es un paradigma de programación 
+donde las funciones son el elemento principal del código. En lugar de modificar datos directamente, 
+se trabaja con funciones que reciben datos, los procesan y devuelven nuevos resultados.
+</p>
+
+<p>
+JavaScript es un lenguaje que soporta programación funcional porque las funciones 
+pueden ser tratadas como <strong>valores</strong>.
+</p>
+
+<p>
+En este ejemplo veremos varios conceptos importantes de Functional Programming:
+</p>
+
+<ul>
+<li>First Class Functions</li>
+<li>Funciones como argumentos</li>
+<li>Funciones puras</li>
+<li>Closures</li>
+<li>Currying</li>
+<li>Composición de funciones</li>
+</ul>
+
+<h3>First Class Functions</h3>
+
+<pre><code>
+function sumar(a,b){
+    return a+b
+}
+
+const suma = sumar
+console.log(suma(12,2))
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+En JavaScript las funciones son <strong>First Class Citizens</strong>, lo que significa que:
+</p>
+
+<ul>
+<li>Pueden guardarse en variables.</li>
+<li>Pueden enviarse como argumentos.</li>
+<li>Pueden retornarse desde otras funciones.</li>
+</ul>
+
+<p>
+En este ejemplo la función <code>sumar</code> se guarda dentro de la variable <code>suma</code>.  
+Luego se ejecuta usando esa variable.
+</p>
+
+<h3>Funciones como argumentos</h3>
+
+<pre><code>
+const suma1 = (a,b)=>a+b
+const multiplicar = (a,b)=>a*b
+
+const sumarOmultiplicar = fn => fn(10,20)
+
+console.log(sumarOmultiplicar(suma1))
+console.log(sumarOmultiplicar(multiplicar))
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Aquí se pasa una función como argumento a otra función.
+</p>
+
+<p>
+La función <code>sumarOmultiplicar</code> recibe una función llamada <code>fn</code> 
+y la ejecuta con los valores <strong>10 y 20</strong>.
+</p>
+
+<p>
+Dependiendo de la función enviada, el resultado será diferente.
+</p>
+
+<ul>
+<li>Si se pasa <strong>suma1</strong> → se suman los números.</li>
+<li>Si se pasa <strong>multiplicar</strong> → se multiplican los números.</li>
+</ul>
+
+<h3>Separar datos de funciones (Filter)</h3>
+
+<pre><code>
+const carrito__ = [
+ { nombre:'Monitor 20 Pulgadas', precio:500},
+ { nombre:'Televisión 50 Pulgadas', precio:700},
+ { nombre:'Tablet', precio:300}
+];
+
+const mayor400 = producto => {
+    return producto.precio > 400
+}
+
+const resultado = carrito__.filter(mayor400)
+console.log(resultado)
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El método <code>filter()</code> permite filtrar elementos de un arreglo.
+</p>
+
+<p>
+La función <strong>mayor400</strong> revisa si el precio del producto es mayor a 400.
+</p>
+
+<p>
+Luego <code>filter()</code> devuelve solo los productos que cumplen esa condición.
+</p>
+
+<h3>Map (Transformar datos)</h3>
+
+<pre><code>
+const obtenerNombres = producto1 => {
+    return producto1.nombre
+}
+
+const resultado1 = carrit.map(obtenerNombres)
+console.log(resultado1)
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El método <code>map()</code> se utiliza para transformar los datos de un arreglo.
+</p>
+
+<p>
+En este caso se obtiene solo el <strong>nombre</strong> de cada producto.
+</p>
+
+<p>
+El resultado será un nuevo arreglo con los nombres de los productos.
+</p>
+
+<p>
+También se puede escribir de forma más corta:
+</p>
+
+<pre><code>
+const obtenerNombres2 = producto1 => producto1.nombre
+</code></pre>
+
+<h3>Pure Functions (Funciones puras)</h3>
+
+<pre><code>
+const number1 = 20
+
+const duplicar1 = number => number * 2
+
+const result = duplicar1(number1)
+
+console.log(result)
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Una <strong>función pura</strong> es una función que:
+</p>
+
+<ul>
+<li>Siempre devuelve el mismo resultado para los mismos datos.</li>
+<li>No modifica variables externas.</li>
+<li>No produce efectos secundarios.</li>
+</ul>
+
+<p>
+En este ejemplo la función solo multiplica el número por 2 y devuelve el resultado.
+</p>
+
+<h3>Funciones que retornan funciones</h3>
+
+<pre><code>
+const obtenerdata = () => console.log('erick')
+
+const fn1 = obtenerdata()
+
+fn1
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Las funciones pueden devolver otras funciones como resultado.
+</p>
+
+<p>
+Esto es muy utilizado en programación funcional para crear funciones más dinámicas.
+</p>
+
+<h3>Closures</h3>
+
+<pre><code>
+const ObtenerPersona = () => {
+
+    const nombre = 'erick'
+
+    function muestraNombre(){
+        console.log(nombre)
+    }
+
+    return muestraNombre
+}
+
+const cliente = ObtenerPersona()
+cliente()
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Un <strong>Closure</strong> ocurre cuando una función interna recuerda 
+las variables de su función externa incluso después de que esta terminó de ejecutarse.
+</p>
+
+<p>
+En este ejemplo la función <code>muestraNombre()</code> puede acceder a la variable 
+<code>nombre</code> aunque la función principal ya terminó.
+</p>
+
+<h3>Currying y Partials</h3>
+
+<pre><code>
+const sumas = (a,b,c)=>a+b+c
+
+const parcial = a => (b,c) => sumas(a,b,c)
+
+const primerNumero = parcial(5)
+
+const resulto = primerNumero(4,3)
+
+console.log(resulto)
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El <strong>Currying</strong> consiste en transformar una función que recibe varios parámetros 
+en varias funciones que reciben un parámetro a la vez.
+</p>
+
+<p>
+En este caso:
+</p>
+
+<ul>
+<li>Primero se fija el número <strong>5</strong>.</li>
+<li>Luego se agregan los otros números.</li>
+</ul>
+
+<p>
+El resultado final es la suma de los tres valores.
+</p>
+
+<h3>Composición de funciones</h3>
+
+<pre><code>
+function Cliente12(nombre, email, empresa) {
+
+    let info = { nombre, email, empresa }
+
+    return Object.assign(
+        info,
+        obtenernombre(info),
+        guardarEmail(info),
+        obteneremail(info),
+        obtenerEmpresa(info)
+    )
+}
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+La <strong>composición</strong> consiste en combinar varias funciones pequeñas 
+para crear funcionalidades más complejas.
+</p>
+
+<p>
+En este ejemplo se crean funciones que agregan comportamientos a un objeto:
+</p>
+
+<ul>
+<li>mostrar nombre</li>
+<li>guardar email</li>
+<li>mostrar email</li>
+<li>mostrar empresa</li>
+</ul>
+
+<p>
+Luego se combinan usando:
+</p>
+
+<pre><code>
+Object.assign()
+</code></pre>
+
+<p>
+Esto mezcla todos los métodos dentro de un mismo objeto.
+</p>
+
+<h3>Ejemplo de uso</h3>
+
+<pre><code>
+const cliente12 = Cliente12('erick', null, 'entel')
+
+cliente12.mostrarnombre()
+cliente12.agregarEmail('1146452@senati.pe')
+cliente12.mostraremail()
+cliente12.mostrarEmpresa()
+</code></pre>
+
+<p>
+Aquí se crea un cliente y se utilizan los métodos generados por la composición de funciones.
+</p>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>La programación funcional utiliza funciones como base del código.</li>
+<li>Las funciones pueden guardarse en variables o pasarse como argumentos.</li>
+<li>Funciones como <strong>map</strong> y <strong>filter</strong> son muy usadas en este paradigma.</li>
+<li>Las funciones puras ayudan a mantener el código predecible.</li>
+<li>Los <strong>closures</strong> permiten acceder a variables externas.</li>
+<li>La composición permite construir sistemas más flexibles.</li>
+</ul>
+
+<h3>Resumen</h3>
+
+<p>
+En este conjunto de ejemplos se muestran conceptos fundamentales de la programación funcional en JavaScript:
+</p>
+
+<ul>
+<li>Uso de funciones como valores.</li>
+<li>Manipulación de datos con <strong>map</strong> y <strong>filter</strong>.</li>
+<li>Creación de funciones puras.</li>
+<li>Uso de <strong>closures</strong>.</li>
+<li>Aplicación de <strong>currying</strong>.</li>
+<li>Composición de funciones para crear objetos complejos.</li>
+</ul>
+
+<p>
+Este paradigma ayuda a escribir código más limpio, reutilizable y fácil de mantener.
+</p>
+
+
+                    <div class="editor" data-html='
+
+                    '
+                     data-css="
+
+                    "
+                     data-js="
+//first class function
+function sumar(a,b){
+    return a+b
+}
+
+const suma=sumar
+console.log(suma(12,2))
+
+//funciones como argumentos
+const suma1=(a,b)=>a+b
+const multiplicar=(a,b)=>a*b
+
+const sumarOmultiplicar=fn=>fn(10,20)
+console.log(sumarOmultiplicar(suma1))
+console.log(sumarOmultiplicar(multiplicar))
+
+//separar los datos de la funciones
+const carrito__ = [
+    { nombre: 'Monitor 20 Pulgadas', precio: 500},
+    { nombre: 'Televisión 50 Pulgadas', precio: 700},
+    { nombre: 'Tablet', precio: 300},
+    { nombre: 'Audifonos', precio: 200},
+    { nombre: 'Teclado', precio: 50},
+    { nombre: 'Celular', precio: 500},
+    { nombre: 'Bocinas', precio: 300},
+    { nombre: 'Laptop', precio: 800},
+];
+
+
+const mayor400=producto=>{
+    return producto.precio>400
+}
+const resultado=carrito__.filter(mayor400)
+console.log(resultado)
+
+//map
+
+const carrit = [
+    { nombre: 'Monitor 20 Pulgadas', precio: 500},
+    { nombre: 'Televisión 50 Pulgadas', precio: 700},
+    { nombre: 'Tablet', precio: 300},
+    { nombre: 'Audifonos', precio: 200},
+    { nombre: 'Teclado', precio: 50},
+    { nombre: 'Celular', precio: 500},
+    { nombre: 'Bocinas', precio: 300},
+    { nombre: 'Laptop', precio: 800},
+];
+const obtenerNombres=producto1=>{
+    return producto1.nombre
+}
+
+const resultado1=carrit.map(obtenerNombres)
+console.log(resultado1)
+
+const carri = [
+    { nombre: 'Monitor 20 Pulgadas', precio: 500},
+    { nombre: 'Televisión 50 Pulgadas', precio: 700},
+    { nombre: 'Tablet', precio: 300},
+    { nombre: 'Audifonos', precio: 200},
+    { nombre: 'Teclado', precio: 50},
+    { nombre: 'Celular', precio: 500},
+    { nombre: 'Bocinas', precio: 300},
+    { nombre: 'Laptop', precio: 800},
+];
+
+//otra forma menos cantidad de codigo
+const obtenerNombres2=producto1=>producto1.nombre
+const resultado2=carrit.map(obtenerNombres2)
+console.log(resultado2)
+
+//pure functions
+const number1=20
+const duplicar1=number=>number*2
+const result=duplicar1(number1)
+console.log(result)
+
+//funciones que retornan funciones
+const obtenerdata=()=>console.log('erick')
+const fn1=obtenerdata()
+fn1
+
+//clousures
+const ObtenerPersona=()=>{
+    const nombre='erick'
+
+    function muestraNombre(){
+        console.log(nombre)
+    }
+    return muestraNombre
+}
+const cliente=ObtenerPersona()
+cliente()
+
+// currying y partials
+const sumas=(a,b,c)=>a+b+c
+const parcial=a=>(b,c)=>sumas(a,b,c)
+const primerNumero=parcial(5)
+const resulto=primerNumero(4,3)
+console.log(resulto)
+console.log(sumas(1,2,3))
+
+// composition
+const obtenernombre = info => ({
+    mostrarnombre() {
+        console.log(`nombre: ${info.nombre}`)
+    }
+})
+
+const guardarEmail = info => ({
+    agregarEmail(email) {
+        console.log(`guardando email en ${info.nombre}`)
+        info.email = email
+    }
+})
+
+const obteneremail = info => ({
+    mostraremail() {
+        console.log(`correo: ${info.email}`)
+    }
+})
+
+const obtenerEmpresa = info => ({
+    mostrarEmpresa() {
+        console.log(`empresa: ${info.empresa}`)
+    }
+})
+
+const obtenerPuesto = info => ({
+    mostrarPuesto() {
+        console.log(`puesto: ${info.puesto}`)
+    }
+})
+
+function Cliente12(nombre, email, empresa) {
+    let info = { nombre, email, empresa }
+
+    return Object.assign(
+        info,
+        obtenernombre(info),
+        guardarEmail(info),
+        obteneremail(info),
+        obtenerEmpresa(info)
+    )
+}
+
+function Empleado(nombre, email, puesto) {
+    let info = { nombre, email, puesto }
+
+    return Object.assign(
+        info,
+        obtenernombre(info),
+        guardarEmail(info),
+        obteneremail(info),
+        obtenerPuesto(info)
+    )
+}
+
+// cliente
+const cliente12 = Cliente12('erick', null, 'entel')
+cliente12.mostrarnombre()
+cliente12.agregarEmail('1146452@senati.pe')
+cliente12.mostraremail()
+cliente12.mostrarEmpresa()
+
+// empleado
+const empleado = Empleado('jeanfer', null, 'programador')
+empleado.mostrarnombre()
+empleado.agregarEmail('jeanfer@gmail.com')
+empleado.mostraremail()
+empleado.mostrarPuesto()
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../41-AsyncAwait/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../46-DominandoJavaScript/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

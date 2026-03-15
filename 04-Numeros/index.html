@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">NÚMEROS EN JAVASCRIPT</h1>
+
+<p>
+Los <strong>números</strong> en JavaScript se utilizan para realizar operaciones matemáticas como 
+sumas, restas, multiplicaciones, divisiones y muchos otros cálculos.
+</p>
+
+<p>
+JavaScript incluye diferentes formas de crear números, operadores matemáticos y también 
+un objeto especial llamado <strong>Math</strong> que proporciona funciones matemáticas avanzadas.
+</p>
+
+<h3>JavaScript</h3>
+<pre><code>
+// creacion de numeros
+const numero1=20
+const numero2=10.2
+const numero3=-20
+
+const numero4=new Number(12)
+
+console.log(numero1)
+console.log(numero2)
+console.log(numero3)
+console.log(numero4)
+
+// operaciones matematicas
+const num=10
+const num1=4
+
+let resultado;
+
+resultado=num+num1
+console.log(resultado)
+
+resultado=num-num1
+console.log(resultado)
+
+resultado=num*num1
+console.log(resultado)
+
+resultado=num/num1
+console.log(resultado)
+
+resultado=num%num1
+console.log(resultado)
+
+// objeto Math
+let respuesta;
+
+respuesta=Math.PI;
+console.log(respuesta)
+
+respuesta=Math.round(3.5)
+console.log(respuesta)
+
+respuesta=Math.sqrt(84);
+console.log(respuesta)
+
+respuesta=Math.abs(-500)
+console.log(respuesta)
+
+respuesta=Math.pow(8,3)
+console.log(respuesta)
+
+respuesta=Math.min(1,2,3)
+console.log(respuesta)
+
+respuesta=Math.max(1,2,3)
+console.log(respuesta)
+
+respuesta=Math.random();
+console.log(respuesta)
+
+respuesta=Math.random()*100
+console.log(respuesta)
+
+// incrementos y decrementos
+let n=5
+
+n+=3
+console.log(n)
+
+const number=8
+number-=2
+console.log(number)
+
+// convertir texto a numeros
+a='12'
+b='20.8'
+c=15
+
+console.log(Number.parseInt(a))
+console.log(Number.parseFloat(b))
+console.log(Number.isInteger(c))
+</code></pre>
+
+<h3>Creación de números</h3>
+
+<p>
+Los números en JavaScript pueden ser <strong>enteros, decimales o negativos</strong>.
+</p>
+
+<pre><code>
+const numero1 = 20
+const numero2 = 10.2
+const numero3 = -20
+</code></pre>
+
+<p>
+También se pueden crear usando el constructor <code>Number()</code>.
+</p>
+
+<pre><code>
+const numero4 = new Number(12)
+</code></pre>
+
+<h3>Operaciones matemáticas</h3>
+
+<p>
+JavaScript permite realizar operaciones matemáticas básicas usando operadores.
+</p>
+
+<ul>
+<li><strong>Suma (+)</strong></li>
+<li><strong>Resta (-)</strong></li>
+<li><strong>Multiplicación (*)</strong></li>
+<li><strong>División (/)</strong></li>
+<li><strong>Módulo (%)</strong> devuelve el resto de una división.</li>
+</ul>
+
+<pre><code>
+resultado = num + num1
+resultado = num - num1
+resultado = num * num1
+resultado = num / num1
+resultado = num % num1
+</code></pre>
+
+<h3>El objeto Math</h3>
+
+<p>
+JavaScript incluye el objeto <strong>Math</strong> que contiene funciones matemáticas útiles.
+</p>
+
+<ul>
+<li>
+<strong>Math.PI</strong><br>
+Devuelve el valor de PI.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.PI
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.round()</strong><br>
+Redondea un número.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.round(3.5)
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.sqrt()</strong><br>
+Calcula la raíz cuadrada.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.sqrt(84)
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.abs()</strong><br>
+Devuelve el valor absoluto de un número.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.abs(-500)
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.pow()</strong><br>
+Calcula la potencia de un número.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.pow(8,3)
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.min()</strong> devuelve el número menor.</li>
+<li>
+<strong>Math.max()</strong> devuelve el número mayor.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.min(1,2,3)
+respuesta = Math.max(1,2,3)
+</code></pre>
+
+<ul>
+<li>
+<strong>Math.random()</strong><br>
+Genera un número aleatorio entre 0 y 1.
+</li>
+</ul>
+
+<pre><code>
+respuesta = Math.random()
+</code></pre>
+
+<p>
+Si queremos un número aleatorio dentro de un rango podemos multiplicarlo.
+</p>
+
+<pre><code>
+respuesta = Math.random() * 100
+</code></pre>
+
+<h3>Incrementos y decrementos</h3>
+
+<p>
+JavaScript permite aumentar o disminuir valores fácilmente.
+</p>
+
+<pre><code>
+let n = 5
+n += 3
+</code></pre>
+
+<p>
+Esto significa que al valor de <code>n</code> se le suma 3.
+</p>
+
+<pre><code>
+const number = 8
+number -= 2
+</code></pre>
+
+<p>
+Esto resta 2 al valor original.
+</p>
+
+<h3>Convertir texto a números</h3>
+
+<p>
+Muchas veces los números llegan como texto y necesitamos convertirlos.
+</p>
+
+<ul>
+<li>
+<strong>Number.parseInt()</strong> convierte texto a número entero.
+</li>
+</ul>
+
+<pre><code>
+Number.parseInt(a)
+</code></pre>
+
+<ul>
+<li>
+<strong>Number.parseFloat()</strong> convierte texto a número decimal.
+</li>
+</ul>
+
+<pre><code>
+Number.parseFloat(b)
+</code></pre>
+
+<ul>
+<li>
+<strong>Number.isInteger()</strong> verifica si un valor es un número entero.
+</li>
+</ul>
+
+<pre><code>
+Number.isInteger(c)
+</code></pre>
+
+<h3>Ejemplo de funcionamiento</h3>
+
+<p>
+Cuando ejecutamos este código JavaScript puede:
+</p>
+
+<ul>
+<li>Realizar operaciones matemáticas básicas.</li>
+<li>Aplicar funciones matemáticas avanzadas con el objeto <code>Math</code>.</li>
+<li>Generar números aleatorios.</li>
+<li>Aumentar o disminuir valores.</li>
+<li>Convertir texto en números.</li>
+</ul>
+
+<p>
+Los números son fundamentales en JavaScript porque permiten realizar <strong>cálculos, estadísticas, juegos, aplicaciones financieras y muchas otras operaciones</strong>.
+</p>
+
+                    <div class="editor" data-html="
+
+                    " data-css="
+                    
+                    " data-js="
+//creacion de numeros
+const numero1=20
+const numero2=10.2
+const numero3=-20
+
+const numero4=new Number(12)
+
+console.log(numero1)
+console.log(numero2)
+console.log(numero3)
+console.log(numero4)
+
+const num=10
+const num1=4
+
+let resultado;
+
+//suma
+resultado=num+num1
+console.log(resultado)
+
+//resta
+resultado=num-num1
+console.log(resultado)
+
+//multiplicacion
+resultado=num*num1
+console.log(resultado)
+
+//division 
+resultado=num/num1
+console.log(resultado)
+
+//modulo
+resultado=num%num1
+
+console.log(resultado)
+
+//EL OBJETO mATH TE TRAE FORMULAS MATEMATICAS
+let respuesta;
+
+//valor pi
+respuesta=Math.PI;
+console.log(respuesta)
+
+//redondear
+respuesta=Math.round(3.5)
+console.log(respuesta)
+
+//raiz cuadrada
+respuesta=Math.sqrt(84);
+console.log(respuesta)
+
+//valor absoluto
+respuesta=Math.abs(-500)
+console.log(respuesta)
+
+//potencia
+respuesta=Math.pow(8,3)
+console.log(respuesta)
+
+//minimo
+respuesta=Math.min(1,2,3)
+console.log(respuesta)
+
+//max
+respuesta=Math.max(1,2,3)
+console.log(respuesta)
+
+//aleatorio
+respuesta=Math.random();
+console.log(respuesta)
+
+//aleatorio dentro de un rango
+respuesta=Math.random()*100
+console.log(respuesta)
+
+//incrementos y decrementos
+
+let n=5
+
+ n+=3
+console.log(n)
+
+ const number=8
+ number-=2
+ console.log(number)
+
+//convertir numeros string a enteros
+a='12'
+b='20.8'
+c=15
+
+console.log(Number.parseInt(a))
+console.log(Number.parseFloat(b))
+console.log(Number.isInteger(c))
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../03-Strings/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../05-Operadores/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

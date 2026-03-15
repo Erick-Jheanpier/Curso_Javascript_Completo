@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+<h1 class="text-center mb-4">INTRODUCCIÓN A JAVASCRIPT</h1>
+
+<p>
+JavaScript es un lenguaje de programación que permite agregar <strong>interactividad</strong> a las páginas web. 
+Con JavaScript podemos mostrar mensajes, responder a acciones del usuario, modificar el contenido del HTML y 
+crear aplicaciones web dinámicas.
+</p>
+
+<p>
+En este ejemplo aprenderemos cómo <strong>pedir información al usuario</strong> mediante una ventana emergente 
+y luego <strong>mostrar ese dato dentro de la página web</strong> usando JavaScript.
+</p>
+
+<h3>HTML</h3>
+<pre><code>
+&lt;div class="contenido"&gt;
+    &lt;h1&gt;JavaScript Moderno&lt;/h1&gt;
+    &lt;p&gt;Introducción&lt;/p&gt;
+    &lt;p class="hashtag"&gt;ErickWeb&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h3>JavaScript</h3>
+<pre><code>
+// const es una variable que contendrá el valor del prompt
+const nombre = prompt("¿Cómo te llamas?");
+
+// mostrar el dato dentro del HTML
+document.querySelector(".contenido").innerHTML = `Hola ${nombre}, estás aprendiendo JavaScript`;
+</code></pre>
+
+<h3>Explicación del código</h3>
+
+<ul>
+<li>
+<strong>prompt()</strong><br>
+La función <code>prompt()</code> muestra una ventana emergente en el navegador donde el usuario puede escribir un dato.
+</li>
+</ul>
+
+<pre><code>
+const nombre = prompt("¿Cómo te llamas?");
+</code></pre>
+
+<p>
+Aquí se crea una variable llamada <strong>nombre</strong> usando <code>const</code>.  
+El valor que el usuario escriba en la ventana emergente se guardará dentro de esa variable.
+</p>
+
+<p>
+Por ejemplo, si el usuario escribe <strong>Erick</strong>, entonces la variable <code>nombre</code> tendrá ese valor.
+</p>
+
+<ul>
+<li>
+<strong>querySelector()</strong><br>
+El método <code>document.querySelector()</code> permite seleccionar un elemento del HTML para poder modificarlo con JavaScript.
+</li>
+</ul>
+
+<pre><code>
+document.querySelector(".contenido")
+</code></pre>
+
+<p>
+En este caso se selecciona el elemento que tiene la clase <strong>contenido</strong>.
+</p>
+
+<ul>
+<li>
+<strong>innerHTML</strong><br>
+La propiedad <code>innerHTML</code> permite cambiar el contenido HTML de un elemento.
+</li>
+</ul>
+
+<pre><code>
+document.querySelector(".contenido").innerHTML =
+`Hola ${nombre}, estás aprendiendo JavaScript`;
+</code></pre>
+
+<p>
+Aquí JavaScript reemplaza todo el contenido del <code>div</code> con un nuevo mensaje.
+</p>
+
+<p>
+El texto usa <strong>template strings</strong> (las comillas invertidas <code>` `</code>) para insertar el valor de la variable
+<code>${nombre}</code> dentro del mensaje.
+</p>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li><code>prompt()</code> se usa para pedir datos al usuario.</li>
+<li><code>const</code> crea una variable cuyo valor no se puede reasignar.</li>
+<li><code>querySelector()</code> permite seleccionar elementos del HTML.</li>
+<li><code>innerHTML</code> permite modificar el contenido de un elemento.</li>
+<li>Las <strong>template strings</strong> permiten insertar variables dentro de texto usando <code>${}</code>.</li>
+</ul>
+
+<h3>Ejemplo de funcionamiento</h3>
+
+<p>
+Cuando se carga la página, el navegador muestra una ventana preguntando:
+</p>
+
+<ul>
+<li><strong>¿Cómo te llamas?</strong></li>
+</ul>
+
+<p>
+Si el usuario escribe <strong>Erick</strong>, el contenido de la página cambiará y mostrará:
+</p>
+
+<ul>
+<li><strong>Hola Erick, estás aprendiendo JavaScript</strong></li>
+</ul>
+
+<p>
+Esto demuestra cómo JavaScript puede <strong>interactuar con el usuario y modificar el contenido de la página en tiempo real</strong>.
+</p>
+
+                    <div class="editor" 
+                    data-html="
+    <div class='contenido'>
+        <h1>JavaScript Moderno</h1>
+        <p>Introducción</p>
+        <p class='hashtag'>ErickWeb</p>
+    </div>
+                    " data-css="
+                    
+                    " data-js='
+// const es una variable que contendra el valor del promp (DATO QUE SE PIDE EN UNA VENTANA EMERGENTE)
+const nombre = prompt("¿Cómo te llamas?");
+
+// pon el dato de la variable en pantalla con queryselector
+document.querySelector(".contenido").innerHTML = `Hola ${nombre}, estás aprendiendo JavaScript`;
+                    '
+                    >
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../02-Variables/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

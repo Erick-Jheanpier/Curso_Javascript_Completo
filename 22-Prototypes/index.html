@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">PROTOTYPES EN JAVASCRIPT</h1>
+
+<p>
+En JavaScript los <strong>Prototypes</strong> permiten compartir métodos entre múltiples objetos
+sin necesidad de duplicar código. Esto es muy útil cuando trabajamos con muchos objetos
+que necesitan usar las mismas funciones.
+</p>
+
+<p>
+Cuando creamos objetos usando una <strong>función constructora</strong>, podemos agregar
+funciones al <code>prototype</code>. De esta manera todos los objetos creados con esa función
+podrán utilizar esos métodos.
+</p>
+
+<p>
+Esto mejora el rendimiento y mantiene el código más organizado.
+</p>
+
+
+<h3>JavaScript</h3>
+
+<pre><code>
+const cliente={
+    nombre:'juan',
+    saldo:500
+}
+
+console.log(cliente)
+console.log(typeof cliente)
+
+function Cliente(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+const juan=new Cliente('Juan',500)
+console.log(juan)
+
+function Cliente1(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+const juan1=new Cliente1('Juan',500)
+
+function formatearCliente(cliente1){
+    const {nombre,saldo}=cliente1
+    return 'el cliente '+nombre+' tiene un saldo de '+saldo
+}
+
+function formatearEmpresa(empresa){
+    const {nombre,saldo,categoria}=empresa
+    return 'el cliente '+nombre+' tiene un saldo de '+saldo+' y pertenece la categoria'+categoria
+}
+
+console.log(formatearCliente(juan1))
+
+function Empresa(nombre,saldo, categoria){
+    this.nombre=nombre;
+    this.saldo=saldo
+    this.categoria=categoria
+}
+const ccj=new Empresa('codigo con juan ',4000,' cursos en linea')
+console.log(formatearEmpresa(ccj))
+
+function Cliente2(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+
+Cliente2.prototype.tipoCliente2=function(){
+   let tipo;
+   if(this.saldo>1000){
+    tipo='gold'
+   }else if(this.saldo>5000){
+    tipo='platium'
+   }else{
+    tipo='normal'
+   }
+   return tipo
+}
+
+Cliente2.prototype.nombreClienteSaldo=function(){
+    return `nombre:${this.nombre},saldo:${this.saldo},tipo cliente ${this.tipoCliente2()}`
+}
+
+Cliente2.prototype.retirarSaldo=function(retira){
+    this.saldo-=retira
+}
+
+const Pedro2=new Cliente2('Pedro',6000)
+console.log(Pedro2.tipoCliente2())
+console.log(Pedro2.nombreClienteSaldo())
+Pedro2.retirarSaldo((1000))
+console.log(Pedro2.nombreClienteSaldo())
+console.log(Pedro2)
+</code></pre>
+
+
+<h3>Explicación del código JavaScript</h3>
+
+<ul>
+
+<li>
+<strong>Crear un objeto literal</strong>
+</li>
+
+<pre><code>
+const cliente={
+    nombre:'juan',
+    saldo:500
+}
+</code></pre>
+
+<p>
+Aquí se crea un objeto simple con dos propiedades:
+</p>
+
+<ul>
+<li><code>nombre</code></li>
+<li><code>saldo</code></li>
+</ul>
+
+<p>
+Luego podemos ver el objeto y su tipo con:
+</p>
+
+<pre><code>
+console.log(cliente)
+console.log(typeof cliente)
+</code></pre>
+
+<p>
+El resultado será <strong>object</strong> porque en JavaScript los objetos
+pertenecen a ese tipo de dato.
+</p>
+
+
+<li>
+<strong>Función constructora</strong>
+</li>
+
+<pre><code>
+function Cliente(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+</code></pre>
+
+<p>
+Esta función actúa como una <strong>plantilla para crear objetos</strong>.
+</p>
+
+<p>
+La palabra <code>this</code> se refiere al nuevo objeto que se está creando.
+</p>
+
+<pre><code>
+const juan=new Cliente('Juan',500)
+</code></pre>
+
+<p>
+La palabra <code>new</code> crea una nueva instancia del objeto.
+</p>
+
+
+<li>
+<strong>Problema de no usar Prototype</strong>
+</li>
+
+<p>
+En este ejemplo se crean funciones separadas para trabajar con los objetos:
+</p>
+
+<pre><code>
+function formatearCliente(cliente1){
+    const {nombre,saldo}=cliente1
+    return 'el cliente '+nombre+' tiene un saldo de '+saldo
+}
+</code></pre>
+
+<p>
+Esta función recibe un cliente y muestra su información.
+</p>
+
+<p>
+El problema es que si tenemos muchos objetos y funciones,
+el código se vuelve difícil de mantener.
+</p>
+
+<p>
+Por eso se usan <strong>prototypes</strong>.
+</p>
+
+
+<li>
+<strong>Constructor para empresas</strong>
+</li>
+
+<pre><code>
+function Empresa(nombre,saldo, categoria){
+    this.nombre=nombre;
+    this.saldo=saldo
+    this.categoria=categoria
+}
+</code></pre>
+
+<p>
+Aquí creamos otro tipo de objeto llamado empresa,
+que además tiene una propiedad llamada <code>categoria</code>.
+</p>
+
+<pre><code>
+const ccj=new Empresa('codigo con juan ',4000,' cursos en linea')
+</code></pre>
+
+
+<li>
+<strong>Crear métodos con Prototype</strong>
+</li>
+
+<p>
+Los métodos que agregamos al <code>prototype</code>
+pueden ser usados por todos los objetos creados con ese constructor.
+</p>
+
+<pre><code>
+Cliente2.prototype.tipoCliente2=function(){
+   let tipo;
+   if(this.saldo>1000){
+    tipo='gold'
+   }else if(this.saldo>5000){
+    tipo='platium'
+   }else{
+    tipo='normal'
+   }
+   return tipo
+}
+</code></pre>
+
+<p>
+Este método determina el tipo de cliente dependiendo del saldo.
+</p>
+
+<ul>
+<li>saldo mayor a 1000 → gold</li>
+<li>saldo mayor a 5000 → platinum</li>
+<li>otro caso → normal</li>
+</ul>
+
+
+<li>
+<strong>Método para mostrar información</strong>
+</li>
+
+<pre><code>
+Cliente2.prototype.nombreClienteSaldo=function(){
+    return `nombre:${this.nombre},saldo:${this.saldo},tipo cliente ${this.tipoCliente2()}`
+}
+</code></pre>
+
+<p>
+Este método muestra el nombre, el saldo y el tipo de cliente.
+</p>
+
+
+<li>
+<strong>Método para retirar dinero</strong>
+</li>
+
+<pre><code>
+Cliente2.prototype.retirarSaldo=function(retira){
+    this.saldo-=retira
+}
+</code></pre>
+
+<p>
+Este método permite restar una cantidad del saldo del cliente.
+</p>
+
+
+<li>
+<strong>Crear una instancia del objeto</strong>
+</li>
+
+<pre><code>
+const Pedro2=new Cliente2('Pedro',6000)
+</code></pre>
+
+<p>
+Aquí creamos un cliente llamado Pedro con un saldo de 6000.
+</p>
+
+<p>
+Luego usamos los métodos del prototype:
+</p>
+
+<pre><code>
+console.log(Pedro2.tipoCliente2())
+console.log(Pedro2.nombreClienteSaldo())
+</code></pre>
+
+<p>
+Esto mostrará el tipo de cliente y su información.
+</p>
+
+<p>
+Después retiramos dinero:
+</p>
+
+<pre><code>
+Pedro2.retirarSaldo(1000)
+</code></pre>
+
+<p>
+El saldo se reduce y luego mostramos nuevamente la información.
+</p>
+
+</ul>
+
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>Los prototypes permiten compartir métodos entre objetos.</li>
+<li>Evitan duplicar funciones en cada objeto.</li>
+<li>Se utilizan junto con funciones constructoras.</li>
+<li>Todos los objetos creados con <code>new</code> pueden usar los métodos del prototype.</li>
+<li>Mejoran la organización y el rendimiento del código.</li>
+</ul>
+
+
+<h3>Ejemplo del funcionamiento</h3>
+
+<p>
+En este ejemplo el programa:
+</p>
+
+<ul>
+<li>Crea objetos usando funciones constructoras.</li>
+<li>Demuestra el problema de usar funciones separadas.</li>
+<li>Implementa métodos compartidos con prototypes.</li>
+<li>Permite identificar el tipo de cliente.</li>
+<li>Permite retirar saldo y actualizar la información del cliente.</li>
+</ul>
+
+<p>
+Gracias a los <strong>Prototypes</strong> podemos crear estructuras más eficientes
+y reutilizar métodos en múltiples objetos.
+</p>
+
+                    <div class="editor" data-html='
+
+                    '
+                     data-css="
+
+                    "
+                     data-js="
+const cliente={
+    nombre:'juan',
+    saldo:500
+}
+
+console.log(cliente)
+console.log(typeof cliente)
+
+//forma correcta de crear proto y crear objeto nueo
+function Cliente(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+const juan=new Cliente('Juan',500)
+console.log(juan)
+
+//el problema de no usar el protupe
+function Cliente1(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+const juan1=new Cliente1('Juan',500)
+
+function formatearCliente(cliente1){
+    const {nombre,saldo}=cliente1
+    return 'el cliente '+nombre+' tiene un saldo de '+saldo
+}
+
+function formatearEmpresa(empresa){
+    const {nombre,saldo,categoria}=empresa
+    return 'el cliente '+nombre+' tiene un saldo de '+saldo+' y pertenece la categoria'+categoria
+}
+
+console.log(formatearCliente(juan1))
+
+function Empresa(nombre,saldo, categoria){
+    this.nombre=nombre;
+    this.saldo=saldo
+    this.categoria=categoria
+}
+const ccj=new Empresa('codigo con juan ',4000,' cursos en linea')
+console.log(formatearEmpresa(ccj))
+
+//creando un prototype
+function Cliente2(nombre,saldo){
+    this.nombre=nombre;
+    this.saldo=saldo
+}
+Cliente2.prototype.tipoCliente2=function(){
+   let tipo;
+   if(this.saldo>1000){
+    tipo='gold'
+   }else if(this.saldo>5000){
+    tipo='platium'
+   }else{
+    tipo='normal'
+   }
+   return tipo
+}
+Cliente2.prototype.nombreClienteSaldo=function(){
+    return `nombre:${this.nombre},saldo:${this.saldo},tipo cliente ${this.tipoCliente2()}`
+}
+Cliente2.prototype.retirarSaldo=function(retira){
+    this.saldo-=retira
+}
+//instanciamos
+const Pedro2=new Cliente2('Pedro',6000)
+console.log(Pedro2.tipoCliente2())
+console.log(Pedro2.nombreClienteSaldo())
+Pedro2.retirarSaldo((1000))
+console.log(Pedro2.nombreClienteSaldo())
+console.log(Pedro2)
+
+
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../21-Fechas/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../24-POO/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

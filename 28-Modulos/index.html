@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">MÓDULOS EN JAVASCRIPT (ES6)</h1>
+
+<p>
+Los <strong>módulos en JavaScript</strong> permiten dividir el código en diferentes archivos para 
+organizar mejor los proyectos y reutilizar funciones, variables o clases en otras partes del programa.
+</p>
+
+<p>
+Gracias a los módulos podemos <strong>exportar</strong> código desde un archivo y luego 
+<strong>importarlo</strong> en otro archivo cuando lo necesitemos.  
+Esto hace que el código sea más limpio, mantenible y fácil de entender.
+</p>
+
+<h3>JavaScript (Archivo principal)</h3>
+<pre><code>
+//modulos es6
+import nuevafuncion, { nombreCliente, ahorro, mostrarInformacion, tieneSaldo, Cliente, } from './cliente.js';
+
+console.log(nombreCliente)
+console.log(ahorro)
+console.log(mostrarInformacion(nombreCliente, ahorro))
+tieneSaldo(ahorro)
+
+const cliente=new Cliente(nombreCliente,ahorro)
+console.log(cliente.mostrarInformacion())
+
+//importar herencia
+import { Empresa } from './empresa.js';
+
+const empresa=new Empresa('erick',500,'estudio')
+console.log(empresa.mostrarInformacion())
+
+//default
+nuevafuncion()
+</code></pre>
+
+<h3>Archivo cliente.js</h3>
+<pre><code>
+export const nombreCliente='juan'
+export const ahorro=200
+
+export function mostrarInformacion(nombreCliente,ahorro){
+    return `me llamo ${nombreCliente} tebgo ahorrado ${ahorro}`
+}
+
+export function tieneSaldo(ahorro){
+    if(ahorro>0){
+        console.log('si tiene saldo')
+    }else{
+        console.log('el cliente no tiene saldo')
+    }
+}
+
+//exportar importar clase
+export class Cliente{
+    constructor(nombreCliente,ahorro){
+        this.nombreCliente=nombreCliente
+        this.ahorro=ahorro
+    }
+    mostrarInformacion(){
+        return `me llamo ${this.nombreCliente} tngo ahorrado ${this.ahorro}`
+    }
+}
+
+//el export default
+export default function nuevafuncion(){
+    console.log('este es el export default')
+}
+</code></pre>
+
+<h3>Archivo empresa.js</h3>
+<pre><code>
+import {Cliente} from './cliente.js'
+
+export class Empresa extends Cliente{
+    constructor(nombreCliente,ahorro,categoria){
+        super(nombreCliente,ahorro)
+        this.categoria=categoria
+    }
+
+    mostrarInformacion(){
+        return `me llamo ${this.nombreCliente} tngo ahorrado ${this.ahorro} y mi categoria es ${this.categoria}`
+    }
+}
+</code></pre>
+
+<h3>Explicación del código</h3>
+
+<p>
+Este ejemplo muestra cómo funciona el sistema de <strong>módulos ES6</strong> en JavaScript utilizando 
+<strong>export</strong> e <strong>import</strong>.
+</p>
+
+<p>
+El código está dividido en tres archivos:
+</p>
+
+<ul>
+<li><strong>archivo principal</strong> → donde se usa el código.</li>
+<li><strong>cliente.js</strong> → donde se exportan variables, funciones y clases.</li>
+<li><strong>empresa.js</strong> → donde se importa una clase y se crea una herencia.</li>
+</ul>
+
+<h4>1. Importación de módulos</h4>
+
+<pre><code>
+import nuevafuncion, { nombreCliente, ahorro, mostrarInformacion, tieneSaldo, Cliente } from './cliente.js';
+</code></pre>
+
+<p>
+Aquí se están importando diferentes elementos desde el archivo <strong>cliente.js</strong>.
+</p>
+
+<ul>
+<li><strong>nuevafuncion</strong> → se importa como <strong>export default</strong>.</li>
+<li><strong>nombreCliente</strong> → variable exportada.</li>
+<li><strong>ahorro</strong> → variable exportada.</li>
+<li><strong>mostrarInformacion</strong> → función exportada.</li>
+<li><strong>tieneSaldo</strong> → función exportada.</li>
+<li><strong>Cliente</strong> → clase exportada.</li>
+</ul>
+
+<p>
+Las importaciones normales se colocan dentro de <code>{ }</code>, mientras que el 
+<strong>export default</strong> se importa sin llaves.
+</p>
+
+<h4>2. Uso de variables importadas</h4>
+
+<pre><code>
+console.log(nombreCliente)
+console.log(ahorro)
+</code></pre>
+
+<p>
+Aquí simplemente se muestran en consola las variables importadas desde el módulo.
+</p>
+
+<h4>3. Uso de una función importada</h4>
+
+<pre><code>
+console.log(mostrarInformacion(nombreCliente, ahorro))
+</code></pre>
+
+<p>
+Esta función devuelve un texto con el nombre del cliente y el dinero que tiene ahorrado.
+</p>
+
+<h4>4. Verificar saldo</h4>
+
+<pre><code>
+tieneSaldo(ahorro)
+</code></pre>
+
+<p>
+Esta función revisa si el cliente tiene dinero:
+</p>
+
+<ul>
+<li>Si el ahorro es mayor que 0 → muestra "si tiene saldo".</li>
+<li>Si no → muestra "el cliente no tiene saldo".</li>
+</ul>
+
+<h4>5. Crear un objeto con una clase importada</h4>
+
+<pre><code>
+const cliente = new Cliente(nombreCliente, ahorro)
+console.log(cliente.mostrarInformacion())
+</code></pre>
+
+<p>
+Aquí se crea un objeto usando la clase <strong>Cliente</strong>.
+</p>
+
+<p>
+El método <code>mostrarInformacion()</code> devuelve una cadena con la información del cliente.
+</p>
+
+<h4>6. Importar otra clase desde otro módulo</h4>
+
+<pre><code>
+import { Empresa } from './empresa.js';
+</code></pre>
+
+<p>
+Aquí se importa la clase <strong>Empresa</strong> desde el archivo <strong>empresa.js</strong>.
+</p>
+
+<h4>7. Herencia de clases</h4>
+
+<pre><code>
+export class Empresa extends Cliente
+</code></pre>
+
+<p>
+La clase <strong>Empresa</strong> hereda de la clase <strong>Cliente</strong>.  
+Esto significa que puede usar sus propiedades y métodos.
+</p>
+
+<p>
+El método <code>super()</code> permite llamar al constructor de la clase padre.
+</p>
+
+<h4>8. Uso del export default</h4>
+
+<pre><code>
+export default function nuevafuncion(){
+    console.log('este es el export default')
+}
+</code></pre>
+
+<p>
+<strong>export default</strong> permite exportar una única función o elemento principal del archivo.
+</p>
+
+<p>
+Luego se puede importar sin usar llaves:
+</p>
+
+<pre><code>
+import nuevafuncion from './cliente.js'
+</code></pre>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li>Los módulos ayudan a organizar el código en archivos separados.</li>
+<li>Para usar módulos en JavaScript moderno se utiliza <code>import</code> y <code>export</code>.</li>
+<li>Un archivo puede tener muchos <strong>export</strong>, pero solo un <strong>export default</strong>.</li>
+<li>Las clases también pueden exportarse e importarse.</li>
+<li>La herencia permite reutilizar código entre clases.</li>
+<li>Los módulos son fundamentales en proyectos grandes de JavaScript.</li>
+</ul>
+
+<h3>Ejemplo explicado</h3>
+
+<p>
+En este ejemplo se crea un sistema simple de clientes y empresas.
+</p>
+
+<ul>
+<li>Se exportan variables, funciones y clases desde <strong>cliente.js</strong>.</li>
+<li>Se importan en el archivo principal para utilizarlas.</li>
+<li>Se crea un objeto <strong>Cliente</strong> con su información.</li>
+<li>Luego se crea una clase <strong>Empresa</strong> que hereda de Cliente.</li>
+<li>Finalmente se ejecuta una función exportada por defecto.</li>
+</ul>
+
+<p>
+Esto demuestra cómo los módulos permiten <strong>dividir el código en archivos reutilizables</strong> 
+y mantener proyectos JavaScript mucho más organizados.
+</p>
+
+
+                    <div class="editor" data-html='
+
+                    '
+                     data-css="
+
+                    "
+                     data-js="
+//modulos es6
+import nuevafuncion, { nombreCliente, ahorro, mostrarInformacion, tieneSaldo, Cliente, } from './cliente.js';
+console.log(nombreCliente)
+console.log(ahorro)
+console.log(mostrarInformacion(nombreCliente, ahorro))
+tieneSaldo(ahorro)
+const cliente=new Cliente(nombreCliente,ahorro)
+console.log(cliente.mostrarInformacion())
+
+//importar herencia
+import { Empresa } from './empresa.js';
+const empresa=new Empresa('erick',500,'estudio')
+console.log(empresa.mostrarInformacion())
+
+//default
+nuevafuncion()
+
+
+export const nombreCliente='juan'
+export const ahorro=200
+
+export function mostrarInformacion(nombreCliente,ahorro){
+    return `me llamo ${nombreCliente} tebgo ahorrado ${ahorro}`
+}
+
+export function tieneSaldo(ahorro){
+    if(ahorro>0){
+        console.log('si tiene saldo')
+    }else{
+        console.log('el cliente no tiene saldo')
+    }
+}
+
+//exportar importar clase
+export class Cliente{
+    constructor(nombreCliente,ahorro){
+        this.nombreCliente=nombreCliente
+        this.ahorro=ahorro
+    }
+    mostrarInformacion(){
+        return `me llamo ${this.nombreCliente} tngo ahorrado ${this.ahorro}`
+    }
+}
+
+//el export default
+export default function nuevafuncion(){
+    console.log('este es el export default')
+}
+
+import {Cliente} from './cliente.js'
+export class Empresa extends Cliente{
+    constructor(nombreCliente,ahorro,categoria){
+        super(nombreCliente,ahorro)
+        this.categoria=categoria
+    }
+    mostrarInformacion(){
+        return `me llamo ${this.nombreCliente} tngo ahorrado ${this.ahorro} y mi categoria es ${this.categoria}`
+    }
+}
+
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../27-SetsMapsSymbols/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="../30-IndexedDB/index.html" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

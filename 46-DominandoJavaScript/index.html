@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curso de JS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!--AQUI VA MI HEAD-->
+    <div id="header"></div>
+
+    <main class="container-fluid mt-3">
+        <h2 class="titulo">BIENVENIDO AL CURSO DE JAVASCRIPT COMPLETO</h2>
+        <div class="row">
+            <div class="col-3">
+                <!--AQUI VA MI ASIDE-->
+                <div id="aside"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <div class="col-lg-9">
+
+                <div class="contenido">
+                    
+<h1 class="text-center mb-4">CONCEPTOS AVANZADOS: DOMINANDO JAVASCRIPT</h1>
+
+<p>
+Para dominar JavaScript es importante entender algunos conceptos internos del lenguaje
+como <strong>scope, hoisting, coercion, binding de this y el event loop</strong>.  
+Estos conceptos explican cómo JavaScript ejecuta el código y cómo maneja variables,
+funciones y el contexto de ejecución.
+</p>
+
+<p>
+En este conjunto de ejemplos veremos varios temas clave que ayudan a comprender
+cómo funciona JavaScript internamente.
+</p>
+
+<h3>1. Scope (Ámbito de las variables)</h3>
+
+<pre><code>
+const login=true
+const cliente='juan'
+
+function clientelogueado(){
+
+}
+
+function funcion2(){
+    console.log(cliente)
+}
+
+funcion2()
+clientelogueado()
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El <strong>scope</strong> determina desde dónde se puede acceder a una variable.
+</p>
+
+<ul>
+<li><strong>Global Scope</strong> → variables disponibles en todo el programa.</li>
+<li><strong>Local Scope</strong> → variables disponibles solo dentro de una función.</li>
+</ul>
+
+<p>
+En este ejemplo:
+</p>
+
+<ul>
+<li><code>cliente</code> es una variable global.</li>
+<li>La función <code>funcion2()</code> puede acceder a ella porque está en el mismo ámbito global.</li>
+</ul>
+
+<h3>2. Hoisting</h3>
+
+<pre><code>
+obtenerCliente('Juan');
+
+function obtenerCliente(nombre) {
+    console.log(`El nombre del cliente es ${nombre}`);
+}
+
+const obtenerCliente2 = function(nombre) {
+    console.log(`El nombre del cliente es ${nombre}`);
+}
+
+obtenerCliente2('Juan');
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El <strong>hoisting</strong> es un comportamiento de JavaScript donde las declaraciones
+de variables y funciones se mueven al inicio de su contexto de ejecución.
+</p>
+
+<p>
+Por eso esta función puede ejecutarse antes de ser declarada:
+</p>
+
+<pre><code>
+obtenerCliente('Juan')
+</code></pre>
+
+<p>
+Esto ocurre porque las <strong>function declarations</strong> son elevadas (hoisted).
+</p>
+
+<p>
+En cambio las <strong>function expressions</strong> no lo son, por lo que deben
+declararse antes de usarse.
+</p>
+
+<h3>3. Coercion (Conversión de tipos)</h3>
+
+<pre><code>
+const numero1 = 20;
+const numero2 = '40';
+
+console.log(numero1 + numero2);
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+La <strong>coercion</strong> es la conversión automática de un tipo de dato a otro.
+</p>
+
+<p>
+En este ejemplo:
+</p>
+
+<ul>
+<li>20 es un número.</li>
+<li>'40' es un string.</li>
+</ul>
+
+<p>
+JavaScript convierte el número en texto y realiza una concatenación:
+</p>
+
+<pre><code>
+"2040"
+</code></pre>
+
+<h4>Coercion explícita</h4>
+
+<pre><code>
+const numero3 = '20';
+console.log(Number(numero3));
+</code></pre>
+
+<p>
+Aquí convertimos el string en número usando <code>Number()</code>.
+</p>
+
+<h4>Convertir número a string</h4>
+
+<pre><code>
+const numero4 = 20;
+console.log(numero4.toString());
+</code></pre>
+
+<p>
+También se pueden convertir arrays u objetos en texto:
+</p>
+
+<pre><code>
+const pedido = [1,2,3,4];
+console.log(pedido.toString());
+console.log(JSON.stringify(pedido));
+</code></pre>
+
+<h3>4. Implicit Binding (this automático)</h3>
+
+<pre><code>
+const usuario = {
+    nombre: 'Juan',
+    edad: 20,
+    informacion() {
+        console.log(`Mi Nombre es ${this.nombre} y mi edad es ${this.edad}`);
+    }, 
+    mascota: {
+        nombre: 'Hook',
+        edad: 1, 
+        informacion() {
+            console.log(`Mi Nombre es ${this.nombre} y mi edad es ${this.edad}`);
+        }
+    }
+}
+
+usuario.informacion();
+usuario.mascota.informacion();
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El <strong>implicit binding</strong> ocurre cuando la palabra <code>this</code>
+toma automáticamente el contexto del objeto que ejecuta la función.
+</p>
+
+<p>
+Por ejemplo:
+</p>
+
+<ul>
+<li><code>usuario.informacion()</code> → <code>this</code> se refiere a usuario.</li>
+<li><code>usuario.mascota.informacion()</code> → <code>this</code> se refiere a mascota.</li>
+</ul>
+
+<h3>5. Explicit Binding</h3>
+
+<pre><code>
+function persona(el1, el2) {
+    console.log(`Mi Nombre es: ${this.name} & I listen: ${el1} & ${el2}`);
+}
+
+const informacion = {
+    name: 'Juan',
+    job: 'Developer'
+}
+
+const musicaFavorita = ['Heavy Metal', 'Rock'];
+
+persona.call(informacion, musicaFavorita[0], musicaFavorita[1]);
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+El <strong>explicit binding</strong> permite controlar manualmente el valor de <code>this</code>.
+</p>
+
+<p>
+Se utilizan métodos como:
+</p>
+
+<ul>
+<li><strong>.call()</strong></li>
+<li><strong>.apply()</strong></li>
+<li><strong>.bind()</strong></li>
+</ul>
+
+<h4>call()</h4>
+
+<p>
+Permite ejecutar una función especificando el objeto que será <code>this</code>.
+</p>
+
+<h4>apply()</h4>
+
+<pre><code>
+persona.apply(informacion, musicaFavorita);
+</code></pre>
+
+<p>
+Funciona igual que <code>call()</code> pero recibe los argumentos en un array.
+</p>
+
+<h4>bind()</h4>
+
+<pre><code>
+const nuevaFn = persona.bind(informacion, musicaFavorita[0], musicaFavorita[1]);
+nuevaFn();
+</code></pre>
+
+<p>
+<code>bind()</code> no ejecuta la función inmediatamente, sino que crea una nueva función.
+</p>
+
+<h3>6. New Binding</h3>
+
+<pre><code>
+function Auto(model, color) {
+    this.model = model;
+    this.color = color;
+}
+
+const auto = new Auto('Camaro', 'Negro');
+console.log(auto);
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Cuando usamos la palabra clave <strong>new</strong>, JavaScript crea un nuevo objeto
+y asigna ese objeto a <code>this</code>.
+</p>
+
+<h3>7. Window Binding</h3>
+
+<pre><code>
+window.color = 'negro';
+
+function hola() {
+    console.log(color);
+}
+
+hola();
+</code></pre>
+
+<p>
+Cuando una función no tiene contexto, <code>this</code> se refiere al objeto global
+(<code>window</code> en el navegador).
+</p>
+
+<h3>8. Event Loop</h3>
+
+<pre><code>
+console.log('Primero');
+
+setTimeout(function() {
+    console.log('Segundo');
+}, 0);
+
+console.log('Tercero');
+
+setTimeout(function() {
+    console.log('Cuarto');
+}, 0);
+
+new Promise(function(resolve) {
+    resolve('5to')
+}).then(console.log);
+
+console.log('Quinto');
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+JavaScript es <strong>single-thread</strong>, lo que significa que ejecuta una tarea a la vez.
+</p>
+
+<p>
+El <strong>Event Loop</strong> se encarga de manejar las tareas asíncronas.
+</p>
+
+<p>
+Existen diferentes colas:
+</p>
+
+<ul>
+<li><strong>Call Stack</strong> → ejecución normal.</li>
+<li><strong>Microtasks</strong> → Promises.</li>
+<li><strong>Macrotasks</strong> → setTimeout, eventos.</li>
+</ul>
+
+<p>
+Las <strong>Promises</strong> tienen mayor prioridad que <code>setTimeout</code>.
+</p>
+
+<h3>9. self y window</h3>
+
+<pre><code>
+self.onload = () => {
+    console.log('Ventana Lista');
+}
+
+window.onload = () => {
+    console.log('Ventana lista');
+}
+</code></pre>
+
+<p>
+<code>self</code> y <code>window</code> se refieren al objeto global del navegador.
+</p>
+
+<h3>Uso de self para guardar el contexto</h3>
+
+<pre><code>
+const producto = {
+    nombre: 'Monitor 20 pulgadas',
+    precio: 30,
+    disponible: true,
+    mostrarInfo: function() {
+
+        const self = this;
+
+        return `El Producto: ${self.nombre} tiene un precio de ${self.precio}`;
+    }
+}
+
+console.log(producto.mostrarInfo());
+</code></pre>
+
+<h4>Explicación</h4>
+
+<p>
+Algunas veces se guarda <code>this</code> en una variable llamada <strong>self</strong>
+para mantener el contexto dentro de funciones internas.
+</p>
+
+<h3>Notas importantes</h3>
+
+<ul>
+<li><strong>Scope</strong> define dónde se pueden usar las variables.</li>
+<li><strong>Hoisting</strong> mueve las declaraciones al inicio del código.</li>
+<li><strong>Coercion</strong> convierte automáticamente tipos de datos.</li>
+<li><strong>Binding</strong> determina el valor de <code>this</code>.</li>
+<li><strong>Event Loop</strong> controla la ejecución asíncrona.</li>
+<li>Entender estos conceptos es clave para dominar JavaScript.</li>
+</ul>
+
+<h3>Resumen</h3>
+
+<p>
+Estos conceptos explican cómo JavaScript ejecuta el código internamente.
+Comprenderlos permite escribir programas más eficientes y evitar errores
+comunes en aplicaciones grandes.
+</p>
+
+
+                    <div class="editor" data-html='
+
+                    '
+                     data-css="
+
+                    "
+                     data-js="
+//scope
+const login=true
+const cliente='juan'
+
+function clientelogueado(){
+
+}
+function funcion2(){
+    console.log(cliente)
+}
+funcion2()
+clientelogueado()
+
+//hoisting
+obtenerCliente('Juan');
+
+function obtenerCliente(nombre) {
+    console.log(`El nombre del cliente es ${nombre}`);
+}
+const obtenerCliente2 = function(nombre) {
+    console.log(`El nombre del cliente es ${nombre}`);
+}
+
+obtenerCliente2('Juan'); 
+
+//coercion
+// Coercion
+
+// La Coercion es un tema interesante en JavaScript, es la conversión automática o implicita de valores de un tipo de dato a otro
+
+// Si tienes un String y un número y quieres sumarlos:
+
+const numero1 = 20;
+const numero2 = '40';
+
+console.log(numero1 + numero2); // String... (  este tipo de coercion se conoce como IMPLICITA)
+
+// También puedes convertir un string a número...
+const numero3 = '20';
+
+console.log(Number(numero3)); // Aquí como utilizamos una función se le conoce como explicita
+
+
+// O un número a string...
+
+const numero4 = 20;
+console.log(numero4.toString() );
+
+// Un arreglo o un objeto se puede modificar a String...
+
+const pedido = [1,2,3,4];
+console.log(pedido.toString());
+console.log(JSON.stringify(pedido));
+
+// implicing bindings.
+
+// Implicit binding le dira de forma clara a la palabra this donde encontrar sus valores
+const usuario = {
+    nombre: 'Juan',
+    edad: 20,
+    informacion() {
+        console.log(`Mi Nombre es ${this.nombre} y mi edad es ${this.edad}`);
+    }, 
+    mascota: {
+        nombre: 'Hook',
+        edad: 1, 
+        informacion() {
+            console.log(`Mi Nombre es ${this.nombre} y mi edad es ${this.edad}`);
+        }
+    }
+}
+
+usuario.informacion();
+usuario.mascota.informacion();
+
+// Explicit binding
+
+// Existe otra forma de hacer binding y es con EXPLICITI BINDING...
+
+function persona(el1, el2) {
+    console.log(`Mi Nombre es: ${this.name} & I  listen: ${el1} & ${el2} `);
+}
+const informacion = {
+    name: 'Juan',
+    job: 'Developer'
+}
+const musicaFavorita = ['Heavy Metal', 'Rock'];
+
+// UTILIZAREMOS un método llamado .call, .call existe en todas las funciones de Javascript, y puedes pasarle digamos un objeto o arreglo dentro de la función... MUY IMPORTANTE esque nota como el segundo argumento es un array, en .call tienes que pasar cada elemento del array de forma individial, con su posición...
+persona.call(informacion, musicaFavorita[0], musicaFavorita[1]);
+
+// explicit binding with .apply, este es exactamente igual a .call, existe en todas las funciones pero toma un array completo...
+persona.apply(informacion, musicaFavorita);
+
+// finalmente .bind va a ser como .call en que le pasas cada argumento de forma individual, pero te crea una nueva función..
+const nuevaFn = persona.bind(informacion, musicaFavorita[0], musicaFavorita[1]);
+nuevaFn();
+
+// new binding
+
+/** También cuando creas un nuevo objeto con el object constructor tienes acceso a la palabra this via un nuevo objeto con new */
+
+function Auto(model, color) {
+    this.model = model;
+    this.color = color;
+}
+const auto = new Auto('Camaro', 'Negro');
+console.log(auto);
+
+// Window binding
+
+window.color = 'negro';
+function hola() {
+    console.log(color);
+}
+
+hola();
+
+// event loop
+
+// El Código en JavaScript es como se dice, de un solo hilo, es decir, se ejecuta una linea, solo sucede una cosa a la vez y  cada que se va completando una, se manda llamar la otra, eso es el loop de eventos, piensa en el, como un while, que va ejcutando tareas mientras haya tareas disponibles
+
+// Un Ejemplo de la vida real seria una fila en el cajero de tu banco, el cajero solamente puede despachar a una persona...
+
+// Pero hay bancos que ofrecen a sus clientes especiales un servicio donde no hacen fila no, en JavaScript hay algo similar, hay eventos que tienen más prioridad que otros..
+
+console.log('Primero');
+
+setTimeout(function() {
+    console.log('Segundo');
+}, 0);
+
+console.log('Tercero');
+
+setTimeout(function() {
+    console.log('Cuarto ' );
+}, 0);
+
+new Promise(function(resolve) {
+    resolve('5to ')
+}).then(console.log);
+
+console.log('Quinto');
+
+// self se refiere a la ventana global, 
+
+self.onload = () => {
+    console.log('Ventana Lista');
+}
+
+window.onload = () => {
+    console.log('Ventana lista');
+}
+
+
+// Ahora muchas personas utilizan self de la sig forma...
+
+const producto = {
+    nombre: 'Monitor 20 pulgadas',
+    precio: 30,
+    disponible: true,
+    mostrarInfo: function() {
+        const self = this;
+        return `El Producto: ${self.nombre}  tiene un precio de ${self.precio}`;
+    }
+}
+
+console.log(producto.mostrarInfo());
+
+
+                    ">
+                        <div class="workspace">
+
+                            <!-- EDITORES -->
+                            <div class="editors">
+                                <div class="column">
+                                    <div class="title">
+                                        <span>HTML</span>
+                                        <button class="copy-btn" data-type="html" title="Copiar HTML">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="htmlEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>CSS</span>
+                                        <button class="copy-btn" data-type="css" title="Copiar CSS">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="cssEditor" class="editor-code"></div>
+                                </div>
+
+                                <div class="resizer-vertical"></div>
+
+                                <div class="column">
+                                    <div class="title">
+                                        <span>JavaScript</span>
+                                        <button class="copy-btn" data-type="js" title="Copiar JavaScript">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                                </path>
+                                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="jsEditor" class="editor-code"></div>
+                                </div>
+                            </div>
+
+                            <div class="resizer-horizontal"></div>
+
+                            <!-- OUTPUT -->
+                            <div class="output">
+
+                                <iframe id="preview"></iframe>
+
+                                <div class="resizer-vertical output-resizer"></div>
+
+                                <div id="console" class="console"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a href="../45-FunctionalJS/index.html" class="btn btn-secondary me-4">ATRAS</a>
+                        <a href="#" class="btn btn-success">SIGUIENTE</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer-premium">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-content">
+
+            <!-- COLUMNA 1 -->
+            <div class="footer-col brand">
+
+                <h2 class="logo">
+                    Erick<span>Web</span>
+                </h2>
+
+                <p>
+                    Plataforma educativa enfocada en el aprendizaje moderno de
+                    <strong>HTML, CSS y JavaScript</strong>.
+                    Aprende desarrollo web con ejemplos prácticos y proyectos reales.
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+            <div class="footer-col links">
+
+                <h4>Explorar</h4>
+
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Tutoriales</a>
+                <a href="#">Proyectos</a>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+            <div class="footer-col contact">
+
+                <h4>Contacto</h4>
+
+                <p><i class="fa-solid fa-location-dot"></i> Perú · Ica · Chincha Alta</p>
+                <p><i class="fa-solid fa-phone"></i> +51 930 946 428</p>
+                <p><i class="fa-solid fa-envelope"></i> erickjhampier2024@gmail.com</p>
+
+                <div class="social">
+
+                    <a href="https://github.com/Erick-Jheanpier">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ErickWeb — Plataforma educativa de programación
+        </div>
+
+    </footer>
+
+    <a href="https://wa.me/51930946428" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+    <!-- Emmet -->
+    <script src="https://unpkg.com/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
